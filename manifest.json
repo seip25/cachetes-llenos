@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Cachetes llenos",
+  "short_name": "Cachetes",
+  "description": "Un cuento jugable en 3D: Canela, la ardilla de los cachetes enormes, contra la primera nevada.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#2b1a10",
+  "theme_color": "#2b1a10",
+  "categories": ["games", "kids"],
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
