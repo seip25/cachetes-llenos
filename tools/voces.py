@@ -11,6 +11,8 @@ Modelo: Qwen3-TTS-12Hz-1.7B-VoiceDesign (licencia Apache 2.0), que se baja solo 
    propia indicación de actuación (tools/tonos.json).
 3. De cada línea hace varias tomas y se queda con la que mejor conserva el timbre, dura lo que
    tiene que durar, tiene la entonación más viva y menos suena a inglés (r retroflejas, t y p sopladas).
+4. La elección es automática y a veces premia una toma donde la voz pega un gallito en una palabra: escuchá
+   siempre el resultado (las otras tomas quedan en CARPETA_DE_TRABAJO/tomas). i1 está unida de dos tomas, en la pausa.
 Para cambiar de voz: borrá tools/abuela.pt, cambiá SEMILLA o ABUELA y usá otra carpeta de trabajo.
 """
 import json, os, re, sys, time, warnings
@@ -22,6 +24,7 @@ warnings.filterwarnings("ignore"); raiz = Path(__file__).resolve().parent.parent
 trab = Path(sys.argv[1]); (trab / "tomas").mkdir(parents=True, exist_ok=True)
 guion = json.loads((raiz / "tools/guion.json").read_text(encoding="utf-8")); tonos = json.loads((raiz / "tools/tonos.json").read_text(encoding="utf-8")); destino = Path(sys.argv[sys.argv.index("--a") + 1]) if "--a" in sys.argv else raiz / "audio"; ids = [x for x in sys.argv[2:] if x in guion] or list(guion)
 SEMILLA, FRASE, TOMAS, LOTE = 21, "i2", 5, 10
+SUENA = {"viento": "biento"}     # cómo escribírsela a la voz para que la diga bien; los subtítulos no cambian
 ABUELA = ("A sweet old Argentine storyteller woman in her sixties with a natural Buenos Aires accent, speaking softly by the fireplace. Mellow low female voice, a little raspy, full of affection and mischief. "
           "She lingers on magical words, speeds up when excited, lowers to a near whisper for secrets. Spontaneous, intimate, never flat, never reading like a machine.")
 ACTUA = ("Abuela argentina, porteña de toda la vida, de casi setenta años, que les cuenta un cuento a sus nietos antes de dormir. Habla en su lengua materna, el castellano rioplatense, con pronunciación bien porteña: "
@@ -100,7 +103,7 @@ if __name__ == "__main__":
         if not pt.exists(): T.save(dict(codigos=v.di([guion[FRASE]], [ABUELA], seed=SEMILLA)[1][0], texto=guion[FRASE]), pt)
         d = T.load(pt); ref, dice = d["codigos"], d["texto"]; w, sr = v.m.model.speech_tokenizer.decode([{"audio_codes": ref}]); sf.write(trab / "referencia.wav", w[0], sr); pend.sort(key=lambda p: (p[1], len(guion[p[0]])))
         for k in range(0, len(pend), LOTE):
-            g = pend[k:k + LOTE]; w, _, sr = v.di([guion[i] for i, _ in g], [ACTUA + tonos[i] for i, _ in g], ref=ref, ref_txt=dice, seed=100 + k + SEMILLA, max_new_tokens=int(60 + 1.55 * max(len(guion[i]) for i, _ in g)))
+            g = pend[k:k + LOTE]; w, _, sr = v.di([re.sub(r"\w+", lambda m: SUENA.get(m[0], m[0]), guion[i]) for i, _ in g], [ACTUA + tonos[i] for i, _ in g], ref=ref, ref_txt=dice, seed=100 + k + SEMILLA, max_new_tokens=int(60 + 1.55 * max(len(guion[i]) for i, _ in g)))
             for (i, t), a in zip(g, w): sf.write(trab / f"tomas/{i}_{t}.wav", a, sr)
     R = medir(*sf.read(trab / "referencia.wav")); inf = {}
     for i in ids:

@@ -1,5 +1,5 @@
 /* Deja el juego listo para abrir sin conexión. Al cambiar archivos, subí el número de VERSION. */
-const VERSION = 'cachetes-4';
+const VERSION = 'cachetes-5';
 const THREE_JS = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
 const BASE = ['./', 'manifest.json', 'iconos/icono-192.png', 'iconos/icono-512.png', 'modelos/bosque.js', 'modelos/texturas.js', THREE_JS];
 const VOCES = "i1 i2 i3 i4 i5 i6 a1 a2 a3 a4 a5 a6 b1 b2 b3 b4 b5 b6 b7 c1 c2 c3 c4 c5 d1 d2 d3 d4 d5 e1 e2 e3 e4 e5 f1 f2 f3 f4 f5 g1 g2 g3 g4 g5 g6 g7 g8 h0 h1 h2 h3 v1 v2 v3 v4 v5 v6 v7 v8 v9".split(' ').map(i => `audio/${i}.mp3`);

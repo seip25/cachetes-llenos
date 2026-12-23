@@ -1,7 +1,7 @@
 {
- "i1": "abre el cuento despacio, soñadora, saboreando 'olía a miel', y termina con asombro",
+ "i1": "abre el cuento con calma y cariño, con la voz clara y llena, sonriendo, y termina con asombro",
  "i2": "presenta a la protagonista con orgullo y ternura, y se divierte con los cachetes enormes",
- "i3": "misteriosa, baja la voz y al final susurra el secreto del viento",
+ "i3": "misteriosa pero con la voz clara y firme; recién en la última frase baja un poco la voz para contar el secreto",
  "i4": "pausa de suspenso y después preocupación, casi un suspiro",
  "i5": "preocupada y tierna por el hermanito",
  "i6": "junta coraje, cada acción es un pasito, y termina decidida",
@@ -40,7 +40,7 @@
  "e1": "el asombro crece hasta la emoción, y después cuenta una vieja leyenda con respeto",
  "e2": "asombro en voz baja, muy suave y muy lenta",
  "e3": "maravillada y emocionada, después inquieta",
- "e4": "urgente, la alienta, sin aliento de la emoción",
+ "e4": "urgente, la alienta con toda la voz, con emoción y cariño, sin comerse las palabras",
  "e5": "bajito, y con una sonrisa que crece en la última frase",
  "f1": "tranquila y lenta, noche de nieve, con una sonrisa al final",
  "f2": "acogedora y tierna, luminosa",
