@@ -1,0 +1,1 @@
+animal("Gato", False, {"base": dict(base="#c9803a", osc="#7a3f17", cla="#fbeed8", rayas=1), "gris": dict(base="#8a8378", osc="#33302c", cla="#d9d2c4", rayas=1, panza=.6, nariz="#8a5552"), "negro": dict(base="#2b2624", osc="#141110", cla="#f1ebe0", bota=1, nariz="#3a2626")}, 20000)
