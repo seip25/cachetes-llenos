@@ -45,10 +45,10 @@ def animal(nombre, zorro, colores, caras):
     c.par(cara)
     if zorro:
         c.par(lambda l, t: c.menos(triangulo((l * .236, 2.51, 1.86), rot(-.05, l * .4, -l * .2), .125, .38, .3, .5), .03))
-        c.par(lambda l, t: c.menos(elipsoide((l * .195, 2.265, 2.135), (.082, .072, .09)), .03))
+        c.par(lambda l, t: c.menos(elipsoide((l * .195, 2.265, 2.135), (.074, .064, .086)), .03))
     else:
         c.par(lambda l, t: c.menos(triangulo((l * .258, 2.51, 1.88), rot(-.08, l * .4, -l * .24), .135, .3, .3, .5), .03))
-        c.par(lambda l, t: c.menos(elipsoide((l * .195, 2.27, 2.195), (.09, .08, .09)), .03))
+        c.par(lambda l, t: c.menos(elipsoide((l * .195, 2.27, 2.195), (.082, .071, .085)), .03))
         c.menos(elipsoide((0, 2.065, 2.38), (.006, .045, .05)), .015)
     c.par(lambda l, t: c.menos(elipsoide((l * .022, (2.05 if zorro else 2.155), 2.83 if zorro else 2.37), (.012, .01, .02)), .008))
     # patas: hombro y codo hacia atrás adelante; rodilla y corvejón atrás
@@ -94,13 +94,13 @@ def animal(nombre, zorro, colores, caras):
             C = m(C, cla, suave(2.18, 2.1, y + (n2 - .5) * .05) * suave(1.98, 2.12, z) * (ax < .3) * .95); C = m(C, m(base, cla, .55), ojos * .6)
         C = m(C, cla, np.maximum(abajo, pecho) * .97 * (K.get("panza", 1)))
         C = m(C, lin("#d8a08f") if not zorro else cla * .85, denO * .8)
-        C = m(C, np.array([.01, .008, .007]), suave(.105, .085, np.minimum(np.linalg.norm(P - v3(-ey[0], ey[1], ey[2] + .0), axis=1), np.linalg.norm(P - v3(*ey), axis=1))) * .9)
+        C = m(C, np.array([.01, .008, .007]), suave(.097, .078, np.minimum(np.linalg.norm(P - v3(-ey[0], ey[1], ey[2] + .0), axis=1), np.linalg.norm(P - v3(*ey), axis=1))) * .9)
         nz = esfera((0, 2.05, 2.80), .05, .075) if zorro else esfera((0, 2.165, 2.36), .035, .06); C = m(C, lin("#17100e") if zorro else lin(K.get("nariz", "#b9666a")), nz)
         C = m(C, lin("#1a1210"), suave(.05, .02, y) * .8)
         if not zorro: C = m(C, lin("#1f1210"), boca * .85)
         F0.append((tag, C * (.88 + .28 * n2[:, None]) * (.4 + .6 * AO[:, None])))
     L = .42 + .12 * np.maximum(abajo, pecho) + (.22 * pecho + .12 * suave(1.3, 1.7, z) * (y < 2.05) if zorro else 0)
-    L = np.where(z > 1.85, mezcla(.3, .09, suave(1.95, morro - .1, z)), L); L = mezcla(L, .03, esfera((0, 2.05, 2.8) if zorro else (0, 2.165, 2.36), .05, .1)); L = mezcla(L, .05, ojos); L = L if zorro else mezcla(L, .03, np.clip(boca, 0, 1)); L = mezcla(L, .11, oreja)
+    L = np.where(z > 1.85, mezcla(.3, .09, suave(1.95, morro - .1, z)), L); L = mezcla(L, .03, esfera((0, 2.05, 2.8) if zorro else (0, 2.165, 2.36), .05, .1)); L = mezcla(L, .05, ojos); L = L if zorro else mezcla(L, .03, np.clip(boca, 0, 1)); L = mezcla(mezcla(L, .065, oreja), .02, denO)     # orejas de pelo corto; la cara de adentro, piel
     L = mezcla(L, .17, pie * (z > -1.5)); L = mezcla(L, .05, suave(.12, .05, y)); L = mezcla(L, 1. if zorro else .5, cola)
     # peinado: del hocico a la cola, y hacia abajo en patas y pecho
     F = np.stack([x * .3, np.full_like(x, -.3), np.full_like(x, -1.)], 1); F = np.where((y < 1.05)[:, None], v3(0, -1, -.25), F); F = np.where((pecho > .4)[:, None], v3(0, -1, -.1), F); F = np.where((oreja > .5)[:, None], np.stack([x, 1 + x * 0, x * 0 - .3], 1), F)
@@ -135,8 +135,6 @@ def mechones(n0, NOM, zorro, RC, colores):
             for i in range(26):     # patillas
                 a = rg.uniform(-1.2, .6); tira((l * .36, 2.08 + np.sin(a) * .14, 1.86 + rg.uniform(-.12, .1)), v3(l * .7, np.sin(a) * .5 - .25, -.75), rg.uniform(.16, .26), .11, v3(0, -.2, -.1), v3(0, 1, .3), v3(l, .1, .1), [cla * .8, cla, cla], "cabeza", rg.integers(4))
     for l in (-1, 1):
-        for i in range(12):     # pelos dentro de la oreja, del borde interno hacia afuera
-            tira((l * (.17 + .02 * rg.normal()), 2.5 + rg.uniform(0, .12), 1.89), v3(l * .8, .75, .3) + v3(*rg.normal(0, .15, 3)), rg.uniform(.08, .15), .035, v3(l * .1, 0, -.1), v3(1, 0, 0), v3(0, .3, 1), [cla * .8, cla], "cabeza", rg.integers(4), 2)
         zb, yb, xb = (2.55, 2.02, .1) if zorro else (2.29, 2.11, .13)
         for i in range(8):
             a = (i % 4 - 1.5) * .2; tira((l * xb, yb + (i % 4 - 1.5) * .018, zb - .02 * (i // 4)), v3(l, a + .05, .1 - .2 * (i // 4)), rg.uniform(.42, .62), .007, v3(0, -.18, -.15), v3(0, 1, .2), v3(0, 1, .4), [lin("#d8d2c8"), lin("#f4f0e8")] if not zorro else [lin("#1c1512"), lin("#3a2c24")], "cabeza", 0, 4, True)

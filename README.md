@@ -13,8 +13,14 @@ Es un solo nivel con cinco capítulos, escenas de libro de cuentos y una narrado
 | Saltar | Espacio | Botón Saltar |
 | Correr | Shift | Botón Correr |
 | Trepar | Correr contra un tronco | Correr contra un tronco |
+| Olfatear (desde el capítulo 2) | E o un clic | Botón de la nariz |
+| Planear (desde el capítulo 4) | Mantener Espacio en el aire | Mantener Saltar en el aire |
 
 En el tronco, avanzar sube, retroceder baja y Saltar te suelta. Las ramas se caminan, y de un árbol se puede saltar a otro. Arriba no llegan los gatos, pero mandan los halcones: para esquivarlos, dale la vuelta al tronco o metete entre las hojas de la punta.
+
+**Olfato.** Se prende y se apaga con el mismo botón. El bosque queda en gris y aparecen las huellas de Pipo, una cinta de olor que lleva a lo que buscás, el olor de los gatos y las nueces enterradas, que de otra forma no se ven.
+
+**Planeo.** En la mitad del capítulo 4 los gatos y las águilas encierran a Canela en un árbol, y ahí aprende a planear. Hay que esperar el "¡AHORA!", saltar y no soltar. Después puede planear siempre que esté en el aire. Si no salta a tiempo, el águila vuelve a intentarlo y no se pierde ninguna vida.
 
 El juego detecta si estás en un celular. En **Ajustes** podés cambiar los controles, la sensibilidad, los gráficos, la voz, la música y los subtítulos.
 

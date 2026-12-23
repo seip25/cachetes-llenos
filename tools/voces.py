@@ -1,29 +1,31 @@
 """Graba la voz de la narradora a partir de tools/guion.json.
 
-Uso:  pip install qwen-tts soundfile torch     (con placa de video; 6 GB alcanzan)
-      python tools/voces.py CARPETA_DE_TRABAJO [id ...]
+Uso:  pip install qwen-tts soundfile scipy torch     (con placa de video; 6 GB alcanzan)
+      python tools/voces.py CARPETA_DE_TRABAJO [id ...] [--a CARPETA_DE_SALIDA]
 
 Modelo: Qwen3-TTS-12Hz-1.7B-VoiceDesign (licencia Apache 2.0), que se baja solo de Hugging Face.
 
-1. Parte de la abuela elegida (tools/abuela.pt: ella leyendo la frase i2). Si ese archivo no está,
-   inventa una nueva a partir de la descripción de más abajo.
-2. Cada línea se graba como continuación de esa frase: así es siempre la misma señora. Lleva su
+1. Parte de la abuela elegida (tools/abuela.pt: ella leyendo i2 y h1, y el texto de lo que dice).
+   Si ese archivo no está, inventa una nueva a partir de la descripción de más abajo.
+2. Las indicaciones van en castellano: en inglés se le pega el acento. Cada línea se graba como continuación de esa frase: así es siempre la misma señora. Lleva su
    propia indicación de actuación (tools/tonos.json).
 3. De cada línea hace varias tomas y se queda con la que mejor conserva el timbre, dura lo que
-   tiene que durar y tiene la entonación más viva.
+   tiene que durar, tiene la entonación más viva y menos suena a inglés (r retroflejas, t y p sopladas).
 Para cambiar de voz: borrá tools/abuela.pt, cambiá SEMILLA o ABUELA y usá otra carpeta de trabajo.
 """
 import json, os, re, sys, time, warnings
 from pathlib import Path
 import numpy as np, soundfile as sf
+from scipy.signal import lfilter, medfilt, resample_poly
 
 warnings.filterwarnings("ignore"); raiz = Path(__file__).resolve().parent.parent
 trab = Path(sys.argv[1]); (trab / "tomas").mkdir(parents=True, exist_ok=True)
-guion = json.loads((raiz / "tools/guion.json").read_text(encoding="utf-8")); tonos = json.loads((raiz / "tools/tonos.json").read_text(encoding="utf-8")); ids = sys.argv[2:] or list(guion)
-SEMILLA, FRASE, TOMAS, LOTE = 21, "i2", 4, 12
+guion = json.loads((raiz / "tools/guion.json").read_text(encoding="utf-8")); tonos = json.loads((raiz / "tools/tonos.json").read_text(encoding="utf-8")); destino = Path(sys.argv[sys.argv.index("--a") + 1]) if "--a" in sys.argv else raiz / "audio"; ids = [x for x in sys.argv[2:] if x in guion] or list(guion)
+SEMILLA, FRASE, TOMAS, LOTE = 21, "i2", 5, 10
 ABUELA = ("A sweet old Argentine storyteller woman in her sixties with a natural Buenos Aires accent, speaking softly by the fireplace. Mellow low female voice, a little raspy, full of affection and mischief. "
           "She lingers on magical words, speeds up when excited, lowers to a near whisper for secrets. Spontaneous, intimate, never flat, never reading like a machine.")
-ACTUA = "An Argentine grandmother in her late sixties telling a bedtime story to her grandchildren, Rioplatense Spanish, warm and slightly husky, close to the microphone, spontaneous and human. Right now: "
+ACTUA = ("Abuela argentina, porteña de toda la vida, de casi setenta años, que les cuenta un cuento a sus nietos antes de dormir. Habla en su lengua materna, el castellano rioplatense, con pronunciación bien porteña: "
+         "la erre vibrante, la te y la de suaves, las vocales puras. Voz cálida, un poco ronca, cerca del micrófono, espontánea y humana. Ahora: ")
 
 
 class Voz:
@@ -53,6 +55,25 @@ def medir(a, sr):
     f0 = (sr / k)[(ac[np.arange(len(k)), k] > .5 * ac[:, 0]) & (r > r.max() * .06)]; return np.concatenate([C.mean(0), .7 * C.std(0)]), float(np.subtract(*np.percentile(12 * np.log2(f0), [90, 10]))), float(np.median(f0)), float((r < r.max() * .03).mean())
 
 
+def acento(a, sr):
+    """qué tanto suena a inglés: ms de r retrofleja por segundo de voz (F3 muy por debajo de lo normal en ella)
+    y proporción de p, t, k sopladas (más de 50 ms entre el estallido y la voz)"""
+    b = resample_poly(a, 10400, sr); q = lfilter([1, -.94], [1], b); n, h, o = 291, 52, 11; vent = lambda x: np.lib.stride_tricks.sliding_window_view(x, n)[::h]; ac = lambda x: np.fft.irfft(np.abs(np.fft.rfft(x, 2 * n)) ** 2)[:, :n]
+    V = vent(b); E = np.sqrt((V ** 2).mean(1)); A = ac(V * np.hanning(n)); son = (A[:, 24:80].max(1) > .42 * A[:, 0]) & (E > E.max() * .07); R = ac(vent(q) * np.hamming(n)); F = np.full((len(V), 4), np.nan)
+    for i in np.where(son)[0]:
+        r = R[i, :o + 1]; z = np.roots(np.r_[1, -np.linalg.solve(r[np.abs(np.subtract.outer(np.arange(o), np.arange(o)))] + np.eye(o) * r[0] * 1e-6, r[1:])]); z = z[z.imag > 0]; f = np.angle(z) * 10400 / 2 / np.pi
+        f = np.sort(f[(f > 200) & (-np.log(np.abs(z)) * 10400 / np.pi < 650)]); F[i, :min(4, len(f))] = f[:4]
+    G = np.stack([medfilt(np.nan_to_num(F[:, c]), 5) for c in range(3)], 1); tope = .8 * np.nanpercentile(F[son, 2], 60)
+    m = son & (G[:, 2] > 1300) & (G[:, 2] < tope) & (G[:, 1] > 1050) & (G[:, 1] < 2150) & (G[:, 0] > 330) & (G[:, 0] < 760); d = np.diff(np.r_[0, m.astype(int), 0]); t = np.where(d < 0)[0] - np.where(d > 0)[0]
+    b = resample_poly(a, 16000, sr); n, h = 400, 32; V = vent(b) * np.hanning(n); P = np.abs(np.fft.rfft(V, 1024)) ** 2; fr = np.fft.rfftfreq(1024, 1 / 16000); hf = 10 * np.log10(P[:, (fr > 1800) & (fr < 7000)].sum(1) + 1e-9); A = ac(V); e = np.sqrt((vent(b) ** 2).mean(1))
+    voz = (A[:, 38:123].max(1) > .45 * A[:, 0]) & (e > e.max() * .05); piso, s = np.percentile(hf, 95) - 32, []
+    for i in np.where(voz[1:] & ~voz[:-1])[0] + 1:
+        j = i - 1
+        while j > 0 and not voz[j] and hf[j] > piso: j -= 1
+        if voz[i:i + 12].all() and j > 12 and (hf[j - 10:j] < piso).mean() > .7 and i - j <= 65: s.append((i - j) * 2)
+    return float(5 * t[t >= 5].sum() / max(son.sum() * .005, .1)), float(np.mean(np.array(s or [0]) > 50))
+
+
 def recorta(a, sr, tope=.85):
     """saca el silencio de las puntas y acorta las pausas demasiado largas"""
     n = int(.02 * sr); r = np.sqrt((a[:len(a) // n * n].reshape(-1, n) ** 2).mean(1)); v = r > max(r.max() * .022, .0025); i = np.where(v)[0]; i0, i1 = max(i[0] - 3, 0), min(i[-1] + 9, len(r)); out, k = [], i0
@@ -76,18 +97,18 @@ if __name__ == "__main__":
     pend = [(i, t) for t in range(TOMAS) for i in ids if not (trab / f"tomas/{i}_{t}.wav").exists()]; pt = raiz / "tools/abuela.pt"
     if pend or not pt.exists():
         v = Voz(); T = v.t
-        if not pt.exists(): T.save(v.di([guion[FRASE]], [ABUELA], seed=SEMILLA)[1][0], pt)
-        ref = T.load(pt); w, sr = v.m.model.speech_tokenizer.decode([{"audio_codes": ref}]); sf.write(trab / "referencia.wav", w[0], sr); pend.sort(key=lambda p: (p[1], len(guion[p[0]])))
+        if not pt.exists(): T.save(dict(codigos=v.di([guion[FRASE]], [ABUELA], seed=SEMILLA)[1][0], texto=guion[FRASE]), pt)
+        d = T.load(pt); ref, dice = d["codigos"], d["texto"]; w, sr = v.m.model.speech_tokenizer.decode([{"audio_codes": ref}]); sf.write(trab / "referencia.wav", w[0], sr); pend.sort(key=lambda p: (p[1], len(guion[p[0]])))
         for k in range(0, len(pend), LOTE):
-            g = pend[k:k + LOTE]; w, _, sr = v.di([guion[i] for i, _ in g], [ACTUA + tonos[i] for i, _ in g], ref=ref, ref_txt=guion[FRASE], seed=100 + k + SEMILLA, max_new_tokens=int(60 + 1.55 * max(len(guion[i]) for i, _ in g)))
+            g = pend[k:k + LOTE]; w, _, sr = v.di([guion[i] for i, _ in g], [ACTUA + tonos[i] for i, _ in g], ref=ref, ref_txt=dice, seed=100 + k + SEMILLA, max_new_tokens=int(60 + 1.55 * max(len(guion[i]) for i, _ in g)))
             for (i, t), a in zip(g, w): sf.write(trab / f"tomas/{i}_{t}.wav", a, sr)
     R = medir(*sf.read(trab / "referencia.wav")); inf = {}
     for i in ids:
         c = []
         for t in range(TOMAS):
-            a, sr = sf.read(trab / f"tomas/{i}_{t}.wav"); a = recorta(a, sr); h, rg, f0, sil = medir(a, sr); c.append([len(a) / sr, float(np.linalg.norm(h - R[0])), rg, f0, sil, a, t])
+            a, sr = sf.read(trab / f"tomas/{i}_{t}.wav"); a = recorta(a, sr); h, rg, f0, sil = medir(a, sr); c.append([len(a) / sr, float(np.linalg.norm(h - R[0])), rg, f0, sil, a, t, acento(a, sr)])
         md = np.median([x[0] for x in c]); esp = .35 + len(guion[i]) / 13.5
-        for x in c: x.append(x[1] + 1.6 * abs(np.log(x[0] / md)) + .9 * max(0, abs(np.log(x[0] / esp)) - .25) - .035 * min(x[2], 10) + .05 * abs(12 * np.log2(x[3] / R[2])) + 2 * max(0, x[4] - .42))
-        x = min(c, key=lambda x: x[-1]); sf.write(raiz / f"audio/{i}.mp3", masteriza(x[5], sr), sr, format="MP3", subtype="MPEG_LAYER_III", bitrate_mode="VARIABLE", compression_level=.35)
-        inf[i] = dict(toma=x[6], dura=round(x[0], 1), esperado=round(esp, 1), otras=[round(y[0], 1) for y in c], timbre=round(x[1], 2), rango=round(x[2], 1), f0=round(x[3])); print(i, inf[i], flush=True)
+        for x in c: x.append(x[1] + 1.6 * abs(np.log(x[0] / md)) + .9 * max(0, abs(np.log(x[0] / esp)) - .25) - .035 * min(x[2], 10) + .05 * abs(12 * np.log2(x[3] / R[2])) + 2 * max(0, x[4] - .42) + .022 * x[7][0] + 1.6 * x[7][1])
+        x = min(c, key=lambda x: x[-1]); sf.write(destino / f"{i}.mp3", masteriza(x[5], sr), sr, format="MP3", subtype="MPEG_LAYER_III", bitrate_mode="VARIABLE", compression_level=.35)
+        inf[i] = dict(toma=x[6], dura=round(x[0], 1), esperado=round(esp, 1), otras=[round(y[0], 1) for y in c], timbre=round(x[1], 2), rango=round(x[2], 1), f0=round(x[3]), ingles=[round(x[7][0]), round(x[7][1], 2)], ingles_otras=[round(y[7][0]) for y in c]); print(i, inf[i], flush=True)
     (trab / "informe.json").write_text(json.dumps(inf, indent=1), encoding="utf-8")

@@ -7,7 +7,7 @@ import bpy, os, sys, math
 import numpy as np
 import OpenImageIO as oi
 
-ph, partes = map(os.path.abspath, sys.argv[sys.argv.index("--") + 1:][:2]); sal = os.path.join(partes, "tex"); rg = np.random.default_rng(12)
+ph, partes = map(os.path.abspath, sys.argv[sys.argv.index("--") + 1:][:2]); sal = os.path.join(partes, "tex"); rg = np.random.default_rng(12); RES, HOJA = 1536, .66     # tamaño del atlas y de cada hoja
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 # hojas limpias de la foto: centro, medio largo, medio ancho y giro (en fracciones de la imagen)
 FOTO = [(172, 446, 36, 21, 0), (157, 219, 38, 19.5, 0), (164, 278, 37, 20, -.1), (63, 174, 33, 20, 0), (168, 384, 37, 20, .05), (60, 309, 36, 20, -.22)]
@@ -50,16 +50,16 @@ def ramita(s, ox, oy, tipo):
     """crece desde abajo al centro de la celda; x,y en el plano del dibujo, z hacia la cámara"""
     ini = len(s.P)
     def rama(p, ang, largo, r, nivel):
-        n = 11 if nivel == 0 else 8; pts = [p]; a = ang; cv = rg.normal(0, .3); lado = 1 if tipo % 2 else -1
+        n = 17 if nivel == 0 else 12 if nivel == 1 else 9; pts = [p]; a = ang; cv = rg.normal(0, .3); lado = 1 if tipo % 2 else -1
         for i in range(n): a += cv / n + rg.normal(0, .07); pts.append(pts[-1] + np.array([math.sin(a), math.cos(a), rg.normal(0, .15)]) * largo / n)
         s.palo(pts, r, r * .3)
         for i in range(1, n + 1):
             t = i / n
-            if nivel < 2 and 1 < i < n and (i % 2 == 0 or nivel == 0 and tipo > 1): lado = -lado; rama(pts[i], a + lado * rg.uniform(.7, 1.05), largo * (rg.uniform(.42, .56) * (1.15 - .75 * t)), r * .55, nivel + 1)
+            if nivel < 2 and 1 < i < n and (i % 2 == 0 and (nivel == 0 or i % 4 == 0) or nivel == 0 and tipo > 1): lado = -lado; rama(pts[i], a + lado * rg.uniform(.7, 1.05), largo * (rg.uniform(.42, .56) * (1.15 - .75 * t)), r * .55, nivel + 1)
             if nivel == 0 and i < 4: continue
-            for q in ((-1, 1) if nivel and i % 2 or i == n else (rg.choice([-1, 1]),)):
+            for q in ((-1, 1) if nivel and i % 3 or i == n else (rg.choice([-1, 1]),)):
                 b = a + q * rg.uniform(.4, 1.2) * (1 if i < n else .5); d = np.array([math.sin(b), math.cos(b), rg.normal(0, .5)]); base = rg.uniform(.8, 1.06); am = rg.random() ** 3 * .22
-                s.hoja(pts[i] + np.array([0, 0, rg.normal(0, .03)]), d, np.array([rg.normal(0, .4), rg.normal(.15, .4), 1.]), rg.uniform(.085, .125) * (.88 if tipo % 2 else 1), rg.uniform(.026, .037), (base * (.96 + am), base, base * (.84 - am)), rg.uniform(.0, .55))
+                s.hoja(pts[i] + np.array([0, 0, rg.normal(0, .03)]), d, np.array([rg.normal(0, .4), rg.normal(.15, .4), 1.]), rg.uniform(.07, .13) * HOJA * (.88 if tipo % 2 else 1), rg.uniform(.026, .038) * HOJA, (base * (.96 + am), base, base * (.84 - am)), rg.uniform(.0, .55))
     rama(np.array([0, 0, 0.]), rg.normal(0, .06), .74, .0075, 0)
     q = np.array(s.P[ini:]); k = min(.48 / np.abs(q[:, 0]).max(), .97 / q[:, 1].max()); print("escala", k)
     for i in range(ini, len(s.P)): s.P[i] = np.array([ox + .5 + s.P[i][0] * k, max(oy + .002, oy + .004 + s.P[i][1] * k), s.P[i][2] * k])
@@ -74,7 +74,7 @@ me.materials.append(material("hoja", os.path.join(ph, "tree_small_02_leaves_diff
 cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.ortho_scale = 2; co = bpy.data.objects.new("c", cam); co.location = (1, 1, 5); sc.collection.objects.link(co); sc.camera = co
 su = bpy.data.lights.new("s", "SUN"); su.energy = 2.0; su.angle = .5; so = bpy.data.objects.new("s", su); so.rotation_euler = (-.75, .35, 0); sc.collection.objects.link(so)
 w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True; next(n for n in w.node_tree.nodes if n.type == "BACKGROUND").inputs[0].default_value = (1, 1, 1, 1); next(n for n in w.node_tree.nodes if n.type == "BACKGROUND").inputs[1].default_value = .55
-r = sc.render; r.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = False; r.resolution_x = r.resolution_y = 1024; r.film_transparent = True; r.filter_size = 1.2; sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGBA"
+r = sc.render; r.engine = "CYCLES"; sc.cycles.samples = 24; sc.cycles.use_denoising = False; r.resolution_x = r.resolution_y = RES; r.film_transparent = True; r.filter_size = 1.2; sc.view_settings.view_transform = "Standard"; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGBA"
 png = os.path.join(partes, "ramitas.png"); r.filepath = png; bpy.ops.render.render(write_still=True)
 # color derramado bajo los bordes transparentes, para que no asome un filo oscuro de lejos
 b = oi.ImageBuf(png); a = b.get_pixels(oi.FLOAT); al = a[..., 3:]; rgb = a[..., :3]
@@ -84,4 +84,4 @@ for k in (1, 2, 4, 8, 16, 32):
     for ax in (0, 1):
         R = R + .5 * (np.roll(R, k, ax) + np.roll(R, -k, ax)) * .6; Wt = Wt + .5 * (np.roll(Wt, k, ax) + np.roll(Wt, -k, ax)) * .6
 rel = R / np.maximum(Wt, 1e-5); rgb = rgb * al + rel * (1 - al); m = (rgb * al).sum((0, 1)) / al.sum(); print("medio", m)
-o = np.concatenate([np.clip(rgb, 0, 1), al], 2).astype(np.float32); sp = oi.ImageSpec(1024, 1024, 4, "uint8"); sp.attribute("Compression", "webp:80"); sp.alpha_channel = 3; sp.attribute("oiio:UnassociatedAlpha", 1); f = oi.ImageBuf(sp); f.set_pixels(sp.roi, np.ascontiguousarray(o)); d = os.path.join(sal, "ramitas.webp"); assert f.write(d), f.geterror(); print("ramitas", os.path.getsize(d) // 1024, "KB", "cobertura", float((al > .5).mean()))
+o = np.concatenate([np.clip(rgb, 0, 1), al], 2).astype(np.float32); sp = oi.ImageSpec(RES, RES, 4, "uint8"); sp.attribute("Compression", "webp:80"); sp.alpha_channel = 3; sp.attribute("oiio:UnassociatedAlpha", 1); f = oi.ImageBuf(sp); f.set_pixels(sp.roi, np.ascontiguousarray(o)); d = os.path.join(sal, "ramitas.webp"); assert f.write(d), f.geterror(); print("ramitas", os.path.getsize(d) // 1024, "KB", "cobertura", float((al > .5).mean()))
