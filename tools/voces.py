@@ -12,8 +12,10 @@ Modelo: Qwen3-TTS-12Hz-1.7B-VoiceDesign (licencia Apache 2.0), que se baja solo 
 3. De cada línea hace varias tomas y se queda con la que mejor conserva el timbre, dura lo que
    tiene que durar, tiene la entonación más viva y menos suena a inglés (r retroflejas, t y p sopladas).
 4. La elección es automática y a veces premia una toma donde la voz pega un gallito en una palabra: escuchá
-   siempre el resultado (las otras tomas quedan en CARPETA_DE_TRABAJO/tomas). i1, b4, c3 y v4 están
-   unidas de dos tomas, en una pausa.
+   siempre el resultado (las otras tomas quedan en CARPETA_DE_TRABAJO/tomas). i1, b4 y c3 están
+   unidas de dos tomas, en una pausa. v4 y f3 se eligieron a mano entre más tomas: "Quietita" escrita con
+   qu sale "cuietita", como quiet en inglés (por eso está en SUENA), y en "versión" la r tiene que dar un
+   golpecito y la o no puede abrirse. La medida de acento de acá no detecta ninguna de las dos cosas.
 Para cambiar de voz: borrá tools/abuela.pt, cambiá SEMILLA o ABUELA y usá otra carpeta de trabajo.
 """
 import json, os, re, sys, time, warnings
@@ -25,7 +27,7 @@ warnings.filterwarnings("ignore"); raiz = Path(__file__).resolve().parent.parent
 trab = Path(sys.argv[1]); (trab / "tomas").mkdir(parents=True, exist_ok=True)
 guion = json.loads((raiz / "tools/guion.json").read_text(encoding="utf-8")); tonos = json.loads((raiz / "tools/tonos.json").read_text(encoding="utf-8")); destino = Path(sys.argv[sys.argv.index("--a") + 1]) if "--a" in sys.argv else raiz / "audio"; ids = [x for x in sys.argv[2:] if x in guion] or list(guion)
 SEMILLA, FRASE, TOMAS, LOTE = 21, "i2", 5, 10
-SUENA = {"viento": "biento"}     # cómo escribírsela a la voz para que la diga bien; los subtítulos no cambian
+SUENA = {"viento": "biento", "Quietita": "Kietita", "quietita": "kietita"}     # cómo escribírsela a la voz para que la diga bien; los subtítulos no cambian
 ABUELA = ("A sweet old Argentine storyteller woman in her sixties with a natural Buenos Aires accent, speaking softly by the fireplace. Mellow low female voice, a little raspy, full of affection and mischief. "
           "She lingers on magical words, speeds up when excited, lowers to a near whisper for secrets. Spontaneous, intimate, never flat, never reading like a machine.")
 ACTUA = ("Abuela argentina, porteña de toda la vida, de casi setenta años, que les cuenta un cuento a sus nietos antes de dormir. Habla en su lengua materna, el castellano rioplatense, con pronunciación bien porteña: "
