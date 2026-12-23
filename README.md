@@ -45,7 +45,8 @@ y abrí `http://localhost:8000`.
 
 - `index.html`: el juego completo, sin compilación. Three.js se carga desde un CDN.
 - `modelos/`: los animales (`bosque.js`) y las texturas (`texturas.js`). Son scripts con los datos adentro, para que el juego también abra con doble clic. No se editan a mano.
-- `tools/modelos/`: con qué se hicieron. Cada animal es un script de Python para Blender 5.3; `texturas.py`, `hojas.py` y `cielo.py` arman las texturas, las ramitas y las nubes, y `empacar.py` junta todo en `modelos/`.
+- `tools/modelos/`: con qué se hicieron. Cada animal es un script de Python para Blender 5.3; `texturas.py`, `hojas.py` y `cielo.py` arman las texturas, las ramitas y las nubes, y `empacar.py` junta todo en `modelos/`. `exportar_glb.py` saca copias `.glb` para abrir en otros programas.
+- `tools/PLAN_GRAFICO.md`: qué se mejoró en lo visual, los clips de las patitas, cómo rehacer los modelos y qué medir para que siga fluido.
 - `manifest.json`, `sw.js`, `iconos/`: la app instalable. Al publicar cambios, subí el número de `VERSION` en `sw.js`.
 - `audio/`: la voz de la narradora, una pista por línea.
 - `tools/voces.py`: graba las voces. Usa `guion.json` (los textos), `tonos.json` (cómo se actúa cada línea) y `abuela.pt` (la voz elegida). Hace varias tomas por línea y se queda con la mejor. Si cambiás un texto, cambialo también en `index.html`.
@@ -55,4 +56,8 @@ y abrí `http://localhost:8000`.
 - [Three.js](https://threejs.org) r160, licencia MIT.
 - Voz sintética: [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign), Apache 2.0.
 - Fotos de corteza, hojas, helechos, suelo y piedra: [Poly Haven](https://polyhaven.com), CC0.
+- Letras: [Grandstander](https://fonts.google.com/specimen/Grandstander) y [Nunito](https://fonts.google.com/specimen/Nunito), SIL Open Font License 1.1.
+- Modelos: hechos para este juego en [Blender](https://www.blender.org).
 - Música y efectos: generados por el propio juego.
+
+En el juego están en el menú, en "Créditos", y resumidos en la pantalla de carga.

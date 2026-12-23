@@ -12,7 +12,8 @@ Modelo: Qwen3-TTS-12Hz-1.7B-VoiceDesign (licencia Apache 2.0), que se baja solo 
 3. De cada línea hace varias tomas y se queda con la que mejor conserva el timbre, dura lo que
    tiene que durar, tiene la entonación más viva y menos suena a inglés (r retroflejas, t y p sopladas).
 4. La elección es automática y a veces premia una toma donde la voz pega un gallito en una palabra: escuchá
-   siempre el resultado (las otras tomas quedan en CARPETA_DE_TRABAJO/tomas). i1 está unida de dos tomas, en la pausa.
+   siempre el resultado (las otras tomas quedan en CARPETA_DE_TRABAJO/tomas). i1, b4, c3 y v4 están
+   unidas de dos tomas, en una pausa.
 Para cambiar de voz: borrá tools/abuela.pt, cambiá SEMILLA o ABUELA y usá otra carpeta de trabajo.
 """
 import json, os, re, sys, time, warnings
