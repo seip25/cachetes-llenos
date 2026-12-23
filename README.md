@@ -12,6 +12,9 @@ Es un solo nivel con cinco capítulos, escenas de libro de cuentos y una narrado
 | Mirar | Mouse | Dedo, giroscopio, inclinación o botones |
 | Saltar | Espacio | Botón Saltar |
 | Correr | Shift | Botón Correr |
+| Trepar | Correr contra un tronco | Correr contra un tronco |
+
+En el tronco, avanzar sube, retroceder baja y Saltar te suelta. Las ramas se caminan, y de un árbol se puede saltar a otro. Arriba no llegan los gatos, pero mandan los halcones: para esquivarlos, dale la vuelta al tronco o metete entre las hojas de la punta.
 
 El juego detecta si estás en un celular. En **Ajustes** podés cambiar los controles, la sensibilidad, los gráficos, la voz, la música y los subtítulos.
 
@@ -37,7 +40,7 @@ y abrí `http://localhost:8000`.
 - `index.html`: el juego completo, sin compilación. Three.js se carga desde un CDN.
 - `manifest.json`, `sw.js`, `iconos/`: la app instalable. Al publicar cambios, subí el número de `VERSION` en `sw.js`.
 - `audio/`: la voz de la narradora, una pista por línea.
-- `tools/guion.json` y `tools/voces.py`: el guion y el programa que graba las voces. Si cambiás un texto, cambialo también en `index.html`.
+- `tools/guion.json` y `tools/voces.py`: el guion y el programa que graba las voces (varias tomas por frase, elige la más expresiva). Si cambiás un texto, cambialo también en `index.html`.
 
 ## Créditos
 
