@@ -24,6 +24,23 @@ En el tronco, avanzar sube, retroceder baja y Saltar te suelta. Las ramas se cam
 
 El juego detecta si estás en un celular. En **Ajustes** podés cambiar los controles, la sensibilidad, los gráficos, la voz, la música y los subtítulos.
 
+### Con un control
+
+Conectalo por cable o Bluetooth y apretá un botón: el juego cambia solo, y las ayudas muestran los botones de tu control. Si tocás el teclado, el mouse o la pantalla, vuelve a lo de antes.
+
+| | Xbox | PlayStation |
+|---|---|---|
+| Moverse | Palanca izquierda o cruceta | Palanca izquierda o cruceta |
+| Mirar | Palanca derecha (apretarla centra la vista) | Palanca derecha (apretarla centra la vista) |
+| Saltar, planear, elegir | A | ✕ |
+| Olfatear | X o LB | □ o L1 |
+| Correr y trepar | RT, LT o B. Apretar la palanca izquierda lo deja puesto | R2, L2 o ○. Apretar la palanca izquierda lo deja puesto |
+| Pausa, saltar una escena | ☰ | Options |
+| Volver, en los menús | B | ○ |
+| Sonido | Botón de vista | Share |
+
+Si un control genérico tiene los botones cambiados, **Ajustes → Botones del control → Configurarlos uno por uno** los pide de a uno y los recuerda para ese control. Ahí también está la sensibilidad para mirar y la vibración.
+
 ## Instalarlo como app
 
 El juego es una PWA: se instala y después abre sin conexión. Necesita servirse por HTTPS o desde `localhost`.

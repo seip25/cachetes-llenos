@@ -119,9 +119,23 @@ body:not(.istouch) .touchonly{display:none}
 #pad #bo{grid-column:2}.zurdo #pad #bo{grid-column:1}#pad #bo svg{width:52%}#pad button.ya{animation:ya .42s infinite alternate;background:var(--berry);border-color:var(--cream)}@keyframes ya{to{transform:scale(1.14)}}
 #pad svg{width:38%;height:auto}
 .zurdo #zone{left:auto;right:0}.zurdo #stick{left:auto;right:22px;transform-origin:100% 100%}.zurdo #pad{right:auto;left:16px}.zurdo #pad #bc{justify-self:start}
-.istouch #low{bottom:calc(36px + 176px*var(--k,1));width:190px}
+.istouch:not(.conmando) #low{bottom:calc(36px + 176px*var(--k,1));width:190px}
 .istouch #cheeks i{width:44px;height:44px}
 @media(max-height:520px){.istouch #low{bottom:12px}.istouch #msg{font-size:15px}}
+
+/* control (joystick) */
+.conmando .deskonly,.conmando .touchonly,body.conmando #touch,body:not(.conmando) .padonly{display:none!important}
+.conmando #c,.conmando #cine{cursor:none}
+.conmando .screen button,.conmando .screen input{scroll-margin:80px}
+.conmando .foco{outline:4px solid var(--gold);outline-offset:3px}
+#guia,#sig{position:fixed;z-index:6;right:calc(18px + var(--sr));bottom:calc(16px + var(--sb));display:flex;align-items:center;gap:8px;font:700 15px/1 Nunito,sans-serif;color:var(--cream);background:rgba(33,18,9,.86);border-radius:20px;padding:7px 14px 7px 8px;pointer-events:none}
+#guia:empty{display:none}#guia kbd,#sig kbd,#skip kbd{box-shadow:none;border-radius:14px;min-width:28px}#guia kbd:nth-of-type(2){margin-left:8px}
+#skip kbd{display:inline-block;margin-left:10px;padding:5px 8px}.conmando #sig{right:calc(172px + var(--sr));bottom:calc(16px + var(--sb))}
+#aviso{position:fixed;z-index:8;left:50%;bottom:calc(16px + var(--sb));transform:translateX(-50%);width:max-content;max-width:min(92vw,440px);text-align:center;text-wrap:balance;font:800 17px/1.3 Nunito,sans-serif;background:rgba(33,18,9,.92);color:var(--cream);border-radius:18px;padding:11px 20px;opacity:0;pointer-events:none}
+#hud:not(.hide)~#aviso{bottom:calc(128px + var(--sb))}@media(max-width:900px){#aviso{bottom:calc(70px + var(--sb))}}
+#asig{z-index:7;background:rgba(24,12,5,.8);place-items:center;display:grid;text-align:center}#asig.hide{display:none}
+#asig>div{background:var(--bark);padding:32px clamp(22px,5vw,44px);border-radius:28px;margin:16px;width:min(480px,calc(100% - 32px))}
+#asig small{font-size:15px;color:#e9d3ae}#asig h2{font-size:clamp(28px,5vw,38px);margin:10px 0 12px;text-wrap:balance}#asig p{margin:0 0 22px;min-height:1.4em}#asig .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
 /* ajustes */
 #cfg{z-index:5;background:rgba(24,12,5,.7)}
@@ -139,7 +153,7 @@ body:not(.istouch) .touchonly{display:none}
 #cfg label.k{display:flex;gap:12px;align-items:center;min-height:44px}
 #cfg input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold);margin:0;flex:none}
 #cfg .end{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-body:not(.istouch) #cfg .t{display:none}
+body:not(.istouch) #cfg .t,body:not(.conpad) #cfg .p,body:not(.istouch):not(.conpad) #cfg .tp{display:none}.seg.dos{grid-template-columns:1fr 1fr}
 @media(max-height:800px) and (min-width:761px){.col{padding-block:16px;width:min(620px,100%)}#menu h1{font-size:52px}#menu p{margin-bottom:12px;max-width:52ch}.keys{gap:6px 14px;margin-bottom:12px}.who{gap:5px;margin-bottom:14px}}
 @media(max-width:760px){#menu{background:linear-gradient(0deg,rgba(33,18,9,.95) 0,rgba(33,18,9,.86) 62%,rgba(33,18,9,.25) 100%)}.col{margin:auto auto 0}}
 @media(max-width:480px){.pod{padding:8px 11px;gap:8px}#nest b{font-size:24px}#nest{left:calc(10px + var(--sl));top:calc(10px + var(--st))}#lives{right:calc(10px + var(--sr));top:calc(10px + var(--st));padding:2px}#vit{right:calc(10px + var(--sr));top:calc(66px + var(--st))}.need{gap:6px}.need span{font-size:14px;gap:2px}.need svg{width:18px}#nest{gap:6px}#home{min-width:32px}}
@@ -209,7 +223,7 @@ body:not(.istouch) #cfg .t{display:none}
     <button id="bc">Centrar vista</button></div></div>
 <div id="black" class="veil"><h2 id="how"></h2></div>
 
-<div id="cine"><div id="win"><div id="fade"></div></div><button id="nextp" aria-label="Siguiente escena"></button><button id="skip">Saltar</button></div>
+<div id="cine"><div id="win"><div id="fade"></div></div><button id="nextp" aria-label="Siguiente escena"></button><button id="skip">Saltar<kbd class="padonly" data-t="p">☰</kbd></button><div id="sig" class="padonly"><kbd data-t="j">A</kbd> Siguiente</div></div>
 <div id="sub" aria-live="polite"></div>
 <div id="chap"><b></b><h2></h2></div>
 
@@ -222,6 +236,14 @@ body:not(.istouch) #cfg .t{display:none}
     <dt><kbd>Espacio</kbd></dt><dd>Saltar. Cuando Canela aprenda, mantenelo apretado para planear</dd>
     <dt><kbd>E</kbd></dt><dd>Olfatear (o un clic): prende y apaga el rastro, desde el capítulo 2</dd>
     <dt><kbd>Esc</kbd><kbd>M</kbd></dt><dd>Pausa y sonido</dd>
+    <dt><kbd><svg width="25" height="16"><use href="#i-mando"/></svg></kbd></dt><dd>¿Tenés un control? Conectalo y apretá un botón</dd>
+  </dl>
+  <dl class="keys padonly">
+    <dt><kbd>Palancas</kbd></dt><dd>Con la izquierda te movés y con la derecha mirás</dd>
+    <dt><kbd data-t="c">RT</kbd></dt><dd>Correr. Contra un tronco, trepás</dd>
+    <dt><kbd data-t="j">A</kbd></dt><dd>Saltar. Cuando Canela aprenda, mantenelo apretado para planear</dd>
+    <dt><kbd data-t="o">X</kbd></dt><dd>Olfatear: prende y apaga el rastro, desde el capítulo 2</dd>
+    <dt><kbd data-t="p">☰</kbd><kbd data-t="m">⧉</kbd></dt><dd>Pausa y sonido</dd>
   </dl>
   <p class="touchonly" id="thelp">Mové con la palanca y girá arrastrando el dedo. Podés cambiarlo en Ajustes.</p>
   <ul class="who">
@@ -235,6 +257,9 @@ body:not(.istouch) #cfg .t{display:none}
 <div id="card" class="screen hide"><div><h2 id="ct"></h2><p id="cp"></p><div class="row"><button id="c1" class="go"></button><button id="c2" class="alt"></button><button class="alt opcfg" type="button">Ajustes</button></div></div></div>
 
 <div id="tip" class="screen hide" style="background:rgba(24,12,5,.7);place-items:center;display:grid"><div style="background:var(--bark);padding:30px;border-radius:26px;margin:16px;max-width:440px"><h2 style="font-size:32px;margin-bottom:12px">Pantalla completa en iPhone</h2><p style="margin:0 0 20px">En Safari tocá Compartir y después “Agregar a inicio”. Al abrir el juego desde ese ícono ocupa toda la pantalla.</p><button id="tipok" class="go">Entendido</button></div></div>
+
+<div id="guia" class="padonly"></div><div id="aviso" role="status"></div>
+<div id="asig" class="screen hide" role="dialog" aria-label="Configurar los botones del control"><div><small id="asn"></small><h2 id="asq"></h2><p id="asp"></p><div class="row"><button id="aso" class="go" type="button">Saltear</button><button id="asc" class="alt" type="button">Cancelar</button></div></div></div>
 
 <div id="cfg" class="screen hide" role="dialog" aria-label="Ajustes"><div><h2>Ajustes</h2><div id="cfgb"></div><div class="end"><button id="cfgok" class="go">Listo</button><button class="alt fsb" type="button">Pantalla completa</button></div></div></div>
 
@@ -255,6 +280,7 @@ body:not(.istouch) #cfg .t{display:none}
 <symbol id="i-nut" viewBox="0 0 34 34"><ellipse cx="17" cy="17.500" rx="14" ry="15" fill="#b98550"/><path d="M17 2.500v30" stroke="#6b4322" stroke-width="2.500"/><path d="M11 7c-5 6-1 9-4 13M12 13c-3 5 1 8-2 14M23 7c5 6 1 9 4 13M22 13c3 5-1 8 2 14" stroke="#835628" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
 <symbol id="i-berry" viewBox="0 0 34 34"><path d="M17 11C14 4 8 3 4 5c2 5 7 8 13 6zM17 11c2-5 7-8 12-7-1 5-6 8-12 7z" fill="#8fb545"/><circle cx="10.500" cy="19" r="7" fill="#d8323c"/><circle cx="23.500" cy="19" r="7" fill="#b81f2e"/><circle cx="17" cy="26" r="7" fill="#e6434c"/><circle cx="8.500" cy="17" r="1.800" fill="#ffc9bd"/><circle cx="15" cy="24" r="1.800" fill="#ffc9bd"/></symbol>
 <symbol id="i-nariz" viewBox="0 0 34 34"><path d="M9 14c0-5 4-7 8-7s8 2 8 7c0 4-4 8-8 8s-8-4-8-8z" fill="#7a3f2c"/><path d="M12.500 14.500c1-1.500 3-1 3 .5M21.500 14.500c-1-1.500-3-1-3 .5" stroke="#2b1a10" stroke-width="2.200" stroke-linecap="round" fill="none"/><ellipse cx="14.500" cy="10" rx="3" ry="1.400" fill="#c98a70"/><path d="M3 27c3-3 5 2 8-1s5 2 8-1 5 2 8-1 3 0 4-1" stroke="#ff9a4a" stroke-width="2.600" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="i-mando" viewBox="0 0 50 32"><path d="M14 2h22c7 0 10 7 12 17 1 7-1 11-5 11-5 0-7-8-11-8H18c-4 0-6 8-11 8-4 0-6-4-5-11C4 9 7 2 14 2z" fill="#2b1a10"/><path d="M15 7v9M10.500 11.500h9" stroke="#fff4d8" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="8.500" r="2.300" fill="#fff4d8"/><circle cx="34" cy="15" r="2.300" fill="#fff4d8"/><circle cx="30.500" cy="11.700" r="2.300" fill="#fff4d8"/><circle cx="37.500" cy="11.700" r="2.300" fill="#fff4d8"/></symbol>
 <symbol id="i-hawk" viewBox="0 0 34 34"><path d="M17 8c1.500 0 2.500 1.500 2.500 3.500C24 9 30 9 33.500 14c-5-1-9 1-13 6l1.500 8-5-2-5 2 1.500-8c-4-5-8-7-13-6C4 9 10 9 14.500 11.500 14.500 9.500 15.500 8 17 8z" fill="#fff4d8"/></symbol>
 <symbol id="i-cat" viewBox="0 0 34 34"><path d="M4 3l8 6h10l8-6v17c0 7-6 11-13 11S4 27 4 20z" fill="#e59a4a"/><path d="M17 9v5M12 9.500l1 3.500M22 9.500L21 13" stroke="#9c5a1e" stroke-width="2" stroke-linecap="round"/><ellipse cx="11" cy="19" rx="2.600" ry="3.200" fill="#2b1a10"/><ellipse cx="23" cy="19" rx="2.600" ry="3.200" fill="#2b1a10"/><path d="M15 24h4l-2 2.500z" fill="#d8323c"/></symbol>
 <symbol id="i-bush" viewBox="0 0 34 34"><path d="M3 29c-3-5 0-10 4-10-1-6 5-9 8-7 3-5 11-4 11 2 6 0 8 6 5 9 2 3 1 5 0 6z" fill="#8fb545"/><circle cx="12" cy="24" r="2.400" fill="#fff4d8"/><circle cx="21" cy="24" r="2.400" fill="#fff4d8"/><circle cx="12.500" cy="24.200" r="1.200" fill="#2b1a10"/><circle cx="21.500" cy="24.200" r="1.200" fill="#2b1a10"/></symbol>
@@ -285,13 +311,15 @@ const noise=(x,y)=>{const i=floor(x),j=floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*
 const fbm=(x,y)=>noise(x,y)*.55+noise(x*2.1+7,y*2.1+3)*.3+noise(x*4.3+1,y*4.3+9)*.15;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ajustes guardados en este navegador */
-const CFG={dev:'auto',turn:'drag',sens:1,gsens:1,size:1,inv:false,zurdo:false,vib:true,gfx:'auto',voz:1,mus:.6,sub:true,bob:.6};
+const CFG={dev:'auto',turn:'drag',sens:1,gsens:1,size:1,inv:false,zurdo:false,vib:true,gfx:'auto',voz:1,mus:.6,sub:true,bob:.6,jsens:1,mandos:{}};
 try{Object.assign(CFG,JSON.parse(localStorage.getItem('ardilla-ajustes')||'{}'));const g=localStorage.getItem('ardilla-graficos');if(g&&!localStorage.getItem('ardilla-ajustes'))CFG.gfx=['auto','alto','medio','bajo'][+g]||'auto'}catch(e){}
 const saveCfg=()=>{try{localStorage.setItem('ardilla-ajustes',JSON.stringify(CFG))}catch(e){}};
 /* ¿es un celular o tablet? Se adivina al cargar y se corrige con el primer toque o tecla */
 let guess=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches||/Android.+Mobile|iPhone|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
 let touch=CFG.dev==='touch'||CFG.dev==='auto'&&guess;
-const buzz=n=>{if(CFG.vib&&touch)try{navigator.vibrate?.(n)}catch(e){}};
+/* mando: lo último que se usó fue un control. tecla: cómo se llaman sus botones. dice: la ayuda que corresponde a cada forma de jugar */
+let mando=false,sacude=null,tecla={j:'A',o:'X',c:'RT',b:'B',p:'☰',m:'⧉'};const dice=(t,k,p)=>mando?p:touch?t:k,bot=k=>(/^botón/.test(tecla[k])?'el ':'')+tecla[k];
+const buzz=n=>{if(!CFG.vib)return;if(mando)sacude?.(n);else if(touch)try{navigator.vibrate?.(n)}catch(e){}};
 const breathe=()=>{steps++;bar(min(.72,.12+steps*.075),STEPS[min(steps-1,5)]);return new Promise(r=>setTimeout(r,16))};
 
 /* ---------- escala: 1 unidad = 20 cm ---------- */
@@ -1278,7 +1306,7 @@ const S=(()=>{let ac,out,mus,voz,rev,nb,on=true,next=0;
       const w=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();w.buffer=nb;w.loop=true;f.type='lowpass';f.frequency.value=420;g.gain.value=.05;l.frequency.value=.13;lg.gain.value=.025;l.connect(lg).connect(g.gain);w.connect(f).connect(g).connect(out);w.start();l.start();{const q=ac.createBufferSource(),y=ac.createBiquadFilter();va=ac.createGain();q.buffer=nb;q.loop=true;y.type='bandpass';y.frequency.value=760;y.Q.value=.6;va.gain.value=0;q.connect(y).connect(va).connect(out);q.start(0,.7)}}catch(e){ac=null}},
     ctx:()=>ac&&ac.state==='running'?{ac,mus,rev}:null,vol(){if(!ac)return;voz.gain.value=1.5*CFG.voz;mus.gain.value=CFG.mus},duck(v){if(ac)mus.gain.setTargetAtTime(CFG.mus*(v?.42:1),ac.currentTime,.25)},isOn:()=>on,
     decode(b){return ac?ac.decodeAudioData(b):Promise.reject()},talk(b,at){const n=ac.createBufferSource(),g=ac.createGain();n.buffer=b;n.connect(g).connect(voz);n.start(0,at);return()=>{g.gain.setTargetAtTime(0,ac.currentTime,.05);n.stop(ac.currentTime+.3)}},
-    toggle(){on=!on;if(out)out.gain.value=on?.7:0;return on},hush(v){if(ac)v?ac.suspend?.():ac.resume?.()},
+    toggle(){on=!on;if(out)out.gain.value=on?.7:0;return on},hush(v){if(ac)v?ac.suspend?.():ac.resume?.()},vivo:()=>!ac||ac.state==='running',
     amb(t){if(t<next)return;next=t+R2(1.2,5);const f=R2(2400,4200),n=floor(R2(2,6)),v=R2(.012,.035);for(let i=0;i<n;i++)osc('sine',f*R2(.9,1.15),f*R2(.8,1.25),.09,v,i*.13)},
     step(r){nz('bandpass',r?900:650,300,1.2,.05,r?.09:.05)},jump(){nz('bandpass',500,1600,1,.12,.08);osc('sine',240,420,.1,.05)},land(){nz('lowpass',500,120,1,.1,.16)},
     pick(){osc('triangle',620,930,.09,.16);osc('triangle',930,1250,.1,.13,.07);nz('highpass',3000,2500,1,.04,.08)},splash(v){nz('bandpass',900,2600,.8,.22,.22*v,0,.01);nz('lowpass',500,180,1,.18,.2*v,.02)},rustle(v){nz('bandpass',R2(2200,3600),R2(1400,2200),.8,.16,.09*v,0,.03)},full(){osc('square',210,150,.12,.05)},
@@ -1552,20 +1580,20 @@ const reset=()=>{Object.assign(G,{food:0,time:0,left:900,hits:0,snow:0,said:new 
 const saveCh=c=>{try{c?localStorage.setItem('ardilla-cuento',c):localStorage.removeItem('ardilla-cuento')}catch(e){}},savedCh=()=>{try{return clamp(+localStorage.getItem('ardilla-cuento')||0,0,4)}catch(e){return 0}};
 let chapA;const title=()=>{$('chap').children[0].textContent=`Capítulo ${G.ch+1}`;$('chap').children[1].textContent=CH[G.ch].n;chapA?.cancel();chapA=$('chap').animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none',offset:.14},{opacity:1,transform:'none',offset:.76},{opacity:0,transform:'scale(1.03)'}],{duration:3800,easing:'ease-out'})};
 /* después de una escena se vuelve a jugar; si se soltó el mouse hace falta un clic */
-const go=ttl=>{G.mode='play';showGame();if(ttl){title();setTimeout(()=>G.mode==='play'&&pop(CH[G.ch].m),3700)}if(!touch&&!drag&&!locked)pause()};
+const go=ttl=>{G.mode='play';showGame();if(ttl){title();setTimeout(()=>G.mode==='play'&&pop(CH[G.ch].m),3700)}if(suelto())pause()};
 const startCh=(c,intro)=>{setCh(c);saveCh(c);cine(c===0&&intro?'libro':'cine',c===0?(intro?INTRO:[]):SCENES[c],()=>{setCh(c);if(c===0)once('a1');go(true)})};
 const story={pick(k,up){if(up)once('h3');if(G.ch===0){once('a2')}if(k==='berry')once('g6');if(G.bag.length===CHEEKS&&G.ch===0)once('a3')},
  store(k){if(G.ch===0){G.n+=FOOD[k].v;once('a4')}else if(G.ch===3){G.got[k]=(G.got[k]||0)+1;}showObj();
   if(!G.bag.length){if(G.ch===0&&G.n>=8)end();else if(G.ch===3&&total()>=NTOT/2&&!G.vuela)encierro();else if(G.ch===3&&total()>=NTOT)end();else pop(G.ch===3?`${total()} de ${NTOT}`:G.ch===0?`${G.n} de 8`:'Guardado')}},
  tick(dt,t){const c=G.ch;if(G.st==='cerco')return cerco(dt,t);if(c===4&&P.hiT>1.5&&!N.busy())once('e5');G.left-=dt;G.D+=clamp(lerp(CH[c].d[0],CH[c].d[1],prog())-G.D,-dt*.03,dt*.012);G.snow+=clamp((G.snowTo||0)-G.snow,-dt*.05,dt*.012);
   if(cats.some(q=>!q.off&&(q.sus>.35||q.st==='chase')&&q.d<26))once('a5');if(P.hide==='arbusto')once('a6');if(P.tired)once('g7');if(P.wet)once('c2');if(G.left<110&&c===3)once('g8');
-  if(c===0&&G.n>=2&&!G.said.has('h1')&&!P.hide&&!N.busy()&&trees.some(q=>hypot(q.x-P.x,q.z-P.z)<q.r+5)&&once('h0'))pop(touch?'Tocá Correr y avanzá contra el tronco':'Corré contra un tronco para trepar');
+  if(c===0&&G.n>=2&&!G.said.has('h1')&&!P.hide&&!N.busy()&&trees.some(q=>hypot(q.x-P.x,q.z-P.z)<q.r+5)&&once('h0'))pop(dice('Tocá Correr y avanzá contra el tronco','Corré contra un tronco para trepar',`Corré con ${bot('c')} contra un tronco para trepar`));
   /* arriba mandan las aves: si en este capítulo no había, viene una */
   P.hiT=P.hi?P.hiT+dt:max(0,P.hiT-dt*.5);if(P.hiT>4.5&&!N.busy())once('h2');
   if(P.hiT>5&&hawks[0].off&&G.hawkIn<=0){const h=hawks[0];h.off=false;h.guest=c===0;h.root.visible=true;h.st='circle';h.sus=0;h.cx=P.x;h.cz=P.z;h.p.set(P.x+34,P.y+16,P.z+24);h.cool=5;S.screech()}
   if(c===0&&hawks[0].guest&&P.hiT<=0&&hawks[0].st==='circle'){const h=hawks[0];h.off=true;h.guest=false;h.root.visible=false;h.d=99;h.sus=0;U.uHS.value[0].w=0}
   if(G.hawkIn>0){G.hawkIn-=dt;if(G.hawkIn<=0){const h=hawks[0];h.off=false;h.root.visible=true;h.cx=P.x;h.cz=P.z;h.p.set(P.x+30,34,P.z+20);h.cool=11;S.screech();once('b2')}}
-  if((c===1||c===2&&G.st==='busca')&&!OL.on&&!N.busy()){G.pista=(G.pista||0)+dt;if(G.pista>(G.said.has('b7')?22:2.5)){G.pista=0;if(c===1)once('b6');pop(touch?'Tocá la nariz para olfatear':'Apretá E para olfatear')}}
+  if((c===1||c===2&&G.st==='busca')&&!OL.on&&!N.busy()){G.pista=(G.pista||0)+dt;if(G.pista>(G.said.has('b7')?22:2.5)){G.pista=0;if(c===1)once('b6');pop(dice('Tocá la nariz para olfatear','Apretá E para olfatear',`Apretá ${bot('o')} para olfatear`))}}
   if(c===1){const q=clues[G.n];if(q){q.m.rotation.y=t*.8;if(hypot(P.x-q.x,P.z-q.z)<1.9){q.g.visible=false;S.win();buzz(20);PATAS.gesto('juntar');bits(q.x,terr(q.x,q.z)+.3,q.z,10,0);N.say(['b3','b4','b5'][G.n]);pop(['La bufanda','Una nuez mordida','El gorrito'][G.n]);G.n++;if(clues[G.n])clues[G.n].g.visible=true;OL.re=0;showObj()}}else if(!N.busy())end()}
   if(c===2){if(G.st==='busca'){if(hypot(P.x-PX,P.z-PZ)<4.6)cine('cine',FOUND,()=>{G.st='lleva';const a=atan2(-PX,-PZ),[x,z]=nearFree(PX+sin(a)*(PR+3),PZ+cos(a)*(PR+3),.8);G.sp=[x,z,atan2(x,z)];spawn();showObj();once('c4');go()})}else if(P.hide==='nido'&&hypot(pipo.root.position.x,pipo.root.position.z)<5)end()}
   if(c===4){gold.m.rotation.y=t;gold.m.position.y=.6+sin(t*2)*.12;if(!G.gold&&hypot(P.x-gold.x,P.z-gold.z)<1.9){G.gold=true;gold.g.visible=false;S.win();buzz(30);PATAS.gesto('juntar');G.calm=5;if(!once('e3'))pop('¡A casa!');showObj()}
@@ -1626,15 +1654,16 @@ const FINAL=[
 
 /* ---------- control ---------- */
 let hold=false;const keys={},stick={x:0,y:0,run:false,turn:0,tv:0};let drag=!1,dragOn=false,lockWanted=false,lastUnlock=-9e9,locked=false;
+const pad={i:-1,x:0,y:0,run:false,fijo:false,h:false,vx:0,vy:0,d:0,rep:0,g:''},suelto=()=>!touch&&!drag&&!locked&&!mando;
 const cv=$('c');
 const showGame=()=>{for(const i of['menu','card'])$(i).classList.add('hide');$('hud').classList.remove('hide');$('touch').classList.remove('hide')};
 const lockFail=()=>{if(!lockWanted||locked)return;if(performance.now()-lastUnlock<1700){setTimeout(()=>lockWanted&&!locked&&tryLock(),1350);return}lockWanted=false;drag=true;pop('Mantené apretado el mouse y arrastrá para mirar')};
-const tryLock=()=>{if(touch||drag)return;lockWanted=true;try{const p=cv.requestPointerLock?.();if(p&&p.catch)p.catch(lockFail);else if(!cv.requestPointerLock)lockFail()}catch(e){lockFail()}};
+const tryLock=()=>{if(touch||drag||mando)return;lockWanted=true;try{const p=cv.requestPointerLock?.();if(p&&p.catch)p.catch(lockFail);else if(!cv.requestPointerLock)lockFail()}catch(e){lockFail()}};
 document.addEventListener('pointerlockerror',()=>setTimeout(lockFail,30));
 document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===cv;if(locked)lockWanted=false;else{lastUnlock=performance.now();if(G.mode==='play')pause()}});
 const unlock=()=>{lockWanted=false;if(document.pointerLockElement)document.exitPointerLock()};
 const card=(t,p,a,fa,b,fb)=>{$('ct').textContent=t;$('cp').textContent=p;$('c1').textContent=a;$('c1').onclick=fa;$('c2').textContent=b||'';$('c2').classList.toggle('hide',!b);$('c2').onclick=fb||null;$('card').classList.remove('hide');$('c1').focus({preventScroll:true})};
-const play=()=>{S.init();wake();gyroOn();tryLock();const c=savedCh();reset();if(c)G.time=0;startCh(c,true)};
+const play=()=>{S.init();if(mando)setTimeout(()=>S.vivo()||aviso('Para escuchar el cuento, hacé un clic o tocá una tecla',7),900);wake();gyroOn();tryLock();const c=savedCh();reset();if(c)G.time=0;startCh(c,true)};
 let wl=null;const wake=async()=>{try{wl=await navigator.wakeLock?.request('screen')}catch(e){}};
 const resume=()=>{S.hush(false);N.hush(false);wake();gyroOn();gyro.yaw=gyro.pitch=0;G.mode='play';showGame();tryLock()};
 const pause=()=>{if(G.mode!=='play')return;G.mode='pause';for(const k in keys)keys[k]=false;stick.x=stick.y=stick.turn=0;unlock();S.hush(true);N.hush(true);card('Pausa',`Capítulo ${G.ch+1}: ${CH[G.ch].n}. ${CH[G.ch].m} antes de que llegue la nieve.`,'Seguir',resume,'Ir al menú',()=>{S.hush(false);toMenu()})};
@@ -1646,7 +1675,7 @@ const gyro={q:new T.Quaternion(),p:new T.Quaternion(),has:false,ok:false,on:fals
   const o=(screen.orientation?.angle??window.orientation??0)*D,q=gyro.q;e.set(ev.beta*D,(ev.alpha||0)*D,-ev.gamma*D,'YXZ');q.setFromEuler(e).multiply(a).multiply(b.setFromAxisAngle(z,-o));
   gyro.tilt=v.set(1,0,0).applyQuaternion(q).y; /* cuánto cae el lado derecho del teléfono */
   if(gyro.has){d.copy(q).multiply(b.copy(gyro.p).invert());const s=d.w<0?-2:2,wy=d.y*s;d.copy(b).multiply(q);const lx=d.x*(d.w<0?-2:2);
-   if(abs(wy)<.4&&abs(lx)<.4&&G.mode==='play'&&CFG.turn==='gyro'){const k=min(1,hypot(wy,lx)/.0022);gyro.yaw+=wy*k;gyro.pitch+=lx*k}}
+   if(abs(wy)<.4&&abs(lx)<.4&&G.mode==='play'&&CFG.turn==='gyro'&&!mando){const k=min(1,hypot(wy,lx)/.0022);gyro.yaw+=wy*k;gyro.pitch+=lx*k}}
   gyro.p.copy(q);gyro.has=true}}
 const wantsGyro=()=>touch&&(CFG.turn==='gyro'||CFG.turn==='tilt');
 /* modo que realmente está activo: si no hay sensor, se pasa a botones */
@@ -1665,17 +1694,18 @@ const gyroOn=async quiet=>{if(!wantsGyro()||gyro.ok||gyro.bad||gyro.busy)return;
 
 /* ---------- panel de ajustes ---------- */
 const SEG=[['dev','Controles',[['auto','Automático'],['touch','Táctiles'],['desk','Teclado y mouse']]],
- ['turn','Para girar',[['drag','Arrastrar'],['buttons','Botones'],['gyro','Giroscopio'],['tilt','Inclinar']],1],
+ ['turn','Para girar',[['drag','Arrastrar'],['buttons','Botones'],['gyro','Giroscopio'],['tilt','Inclinar']],'t'],
  ['gfx','Gráficos',[['auto','Automáticos'],['alto','Altos'],['medio','Medios'],['bajo','Bajos']]]];
-const RNG=[['voz','Volumen de la narradora',0,1],['mus','Volumen de la música',0,1],['sens','Sensibilidad al mirar',.3,2.5],['bob','Balanceo de la cámara al correr (0 si marea)',0,1],['gsens','Sensibilidad del giroscopio',.3,3,1],['size','Tamaño de los botones',.75,1.35,1]];
-const CHK=[['sub','Subtítulos mientras jugás'],['inv','Invertir arriba y abajo'],['zurdo','Modo zurdo: palanca a la derecha',1],['vib','Vibrar al agarrar comida y ante el peligro',1]];
+const RNG=[['voz','Volumen de la narradora',0,1],['mus','Volumen de la música',0,1],['sens','Sensibilidad al mirar',.3,2.5],['bob','Balanceo de la cámara al correr (0 si marea)',0,1],['gsens','Sensibilidad del giroscopio',.3,3,'t'],['size','Tamaño de los botones',.75,1.35,'t'],['jsens','Sensibilidad del control al mirar',.3,2.5,'p']];
+const CHK=[['sub','Subtítulos mientras jugás'],['inv','Invertir arriba y abajo'],['zurdo','Modo zurdo: palanca a la derecha','t'],['vib','Vibrar al agarrar comida y ante el peligro','tp']];
 const THELP={drag:'Arrastrá el dedo por la pantalla para girar y mirar.',buttons:'Girás con dos flechas. También podés arrastrar para mirar arriba y abajo.',gyro:'Movés el teléfono como si fuera una ventana al bosque. Arrastrar también funciona.',tilt:'Inclinás el teléfono hacia un costado, como un volante, para girar.'};
-{const row=(k,l,o,t)=>`<fieldset class="${t?'t':''}"><legend>${l}</legend><div class="seg">${o.map(([v,n])=>`<button type="button" id="o-${k}-${v}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>${k==='gfx'?'':`<small id="s-${k}"></small>`}</fieldset>`;
- const rng=([k,l,a,b,t])=>`<label class="r ${t?'t':''}" id="l-${k}" for="r-${k}">${l}<output id="v-${k}"></output><input type="range" id="r-${k}" min="${a}" max="${b}" step=".05"></label>`;
- $('cfgb').innerHTML=row(...SEG[0])+row(...SEG[1])+RNG.map(rng).join('')+CHK.map(([k,l,t])=>`<label class="k ${t?'t':''}" for="k-${k}"><input type="checkbox" id="k-${k}">${l}</label>`).join('')+row(...SEG[2])}
-function drawCfg(){for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',CFG[b.dataset.k]===b.dataset.v);
+{const row=(k,l,o,t)=>`<fieldset class="${t||''}"><legend>${l}</legend><div class="seg">${o.map(([v,n])=>`<button type="button" id="o-${k}-${v}" data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>${k==='gfx'?'':`<small id="s-${k}"></small>`}</fieldset>`;
+ const rng=([k,l,a,b,t])=>`<label class="r ${t||''}" id="l-${k}" for="r-${k}">${l}<output id="v-${k}"></output><input type="range" id="r-${k}" min="${a}" max="${b}" step=".05"></label>`;
+ $('cfgb').innerHTML=row(...SEG[0])+'<fieldset class="p"><legend>Botones del control</legend><div class="seg dos"><button type="button" id="padcfg">Configurarlos uno por uno</button><button type="button" id="padfab">Volver a los de siempre</button></div><small id="s-pad"></small></fieldset>'+row(...SEG[1])+RNG.map(rng).join('')+CHK.map(([k,l,t])=>`<label class="k ${t||''}" for="k-${k}"><input type="checkbox" id="k-${k}">${l}</label>`).join('')+row(...SEG[2])}
+function drawCfg(){for(const b of document.querySelectorAll('.seg [data-k]'))b.setAttribute('aria-pressed',CFG[b.dataset.k]===b.dataset.v);
  for(const[k]of RNG){$('r-'+k).value=CFG[k];$('v-'+k).textContent=Math.round(CFG[k]*100)+'%'}for(const[k]of CHK)$('k-'+k).checked=CFG[k];
- $('s-dev').textContent=CFG.dev==='auto'?`Detectado: ${touch?'celular o tablet, controles táctiles':'computadora, teclado y mouse'}`:'Elegido a mano. En automático se detecta solo.';
+ const jr=pad.i>=0;document.body.classList.toggle('conpad',jr);if(jr)$('s-pad').textContent=`Saltar: ${tecla.j}. Olfatear: ${tecla.o}. Correr: ${tecla.c}. Pausa: ${tecla.p}.`;
+ $('s-dev').textContent=mando?'Estás jugando con un control. Si tocás el teclado, el mouse o la pantalla, el juego cambia solo.':CFG.dev==='auto'?`Detectado: ${touch?'celular o tablet, controles táctiles':'computadora, teclado y mouse'}. ¿Tenés un control? Conectalo y apretá un botón.`:'Elegido a mano. En automático se detecta solo.';
  const w=CFG.turn==='gyro'||CFG.turn==='tilt';$('s-turn').textContent=w&&gyro.bad?gyro.bad+' Mientras tanto girás con botones.':THELP[CFG.turn]+(w&&gyro.ok?' Sensor activo.':'');$('l-gsens').style.display=w?'':'none';
  const n=turnNow();$('thelp').textContent=`Movés a la ardilla con la palanca. ${THELP[n]} Lo cambiás en Ajustes.`;
  for(const i of['tl','tr'])$(i).classList.toggle('hide',n!=='buttons');$('bc').classList.toggle('hide',n!=='gyro');
@@ -1683,7 +1713,7 @@ function drawCfg(){for(const b of document.querySelectorAll('.seg button'))b.set
 const setGfx=()=>{fixed={auto:-1,alto:0,medio:1,bajo:3}[CFG.gfx]??-1;level=fixed>=0?fixed:touch?1:0};setGfx();
 const setTouch=t=>{if(t===touch)return;touch=t;vidrio();if(!t){stick.x=stick.y=0;stick.turn=0;stick.run=false}else unlock();drawCfg();gyroOn(true)};
 const setCfg=(k,v)=>{CFG[k]=v;saveCfg();if(k==='dev')setTouch(v==='touch'||v==='auto'&&guess);if(k==='gfx'){setGfx();applyLevel()}if(k==='voz'||k==='mus')S.vol();if(k==='turn'){gyro.bad='';gyroOn()}drawCfg()};
-$('cfgb').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b)setCfg(b.dataset.k,b.dataset.v)});
+$('cfgb').addEventListener('click',e=>{const b=e.target.closest('.seg [data-k]');if(b)setCfg(b.dataset.k,b.dataset.v)});
 $('cfgb').addEventListener('input',e=>{const[t,k]=[e.target.id[0],e.target.id.slice(2)];setCfg(k,t==='k'?e.target.checked:+e.target.value)});
 let cfgBack=null;const closeCfg=()=>{$('cfg').classList.add('hide');cfgBack?.focus({preventScroll:true})};
 for(const b of document.querySelectorAll('.opcfg'))b.onclick=()=>{cfgBack=b;drawCfg();$('cfg').classList.remove('hide');$('cfg').scrollTop=0;$('cfgok').focus({preventScroll:true})};
@@ -1711,7 +1741,7 @@ addEventListener('blur',()=>{hold=false;for(const k in keys)keys[k]=false;if(G.m
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();if(G.mode==='cine'||G.mode==='menu'){S.hush(true);N.hush(true)}}else if(G.mode==='cine'||G.mode==='menu'){S.hush(false);N.hush(false)}else if(G.mode==='play')wake()});
 const look=(dx,dy,s)=>{s*=CFG.sens;P.yaw-=dx*s;P.pitch=clamp(P.pitch-dy*s*(CFG.inv?-1:1),-1.35,1.45)};
 /* giro con botones, giroscopio o inclinación, aplicado cuadro a cuadro */
-const turnTick=dt=>{const m=touch?turnNow():'';let w=0;
+const turnTick=dt=>{const m=touch&&!mando?turnNow():'';let w=0;
   if(m==='buttons')w=-stick.turn*2.5*CFG.sens;
   else if(m==='tilt'&&gyro.ok){const a=abs(gyro.tilt);w=Math.sign(gyro.tilt)*smooth(.06,.55,a)*3.4*CFG.gsens}
   stick.tv=lerp(stick.tv,w,1-exp(-dt*(w?9:16)));P.yaw+=stick.tv*dt;
@@ -1732,6 +1762,84 @@ cv.addEventListener('mousedown',e=>{if(G.mode!=='play'||touch)return;if(e.button
  for(const[i,v]of[['tl',-1],['tr',1]]){const b=$(i),off=()=>{if(stick.turn===v)stick.turn=0;b.classList.remove('on')};b.addEventListener('pointerdown',e=>{stick.turn=v;b.classList.add('on');b.setPointerCapture(e.pointerId)});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,off)}
  $('bc').addEventListener('pointerdown',()=>{P.ctr=.5;gyro.pitch=0;buzz(8)})}
 
+/* ---------- control (joystick) ----------
+   Anda con los de Xbox, PlayStation y Nintendo, y con los genéricos: si un botón no coincide se configura en Ajustes.
+   'b7' es el botón 7; 'a0+' es el eje 0, y con '-' va al revés. El primero de cada lista es el que se nombra en las ayudas. */
+const PADS={},BOT={xbox:['A','B','X','Y','LB','RB','LT','RT','⧉','☰','L3','R3'],ps:['✕','○','□','△','L1','R1','L2','R2','Share','Options','L3','R3'],nin:['B','A','Y','X','L','R','ZL','ZR','−','+','L3','R3']},
+ CRUZ={ar:['b12'],ab:['b13'],iz:['b14'],de:['b15']},ACC=['j','o','c','b','p','m','ctr','fijo','ar','ab','iz','de'],
+ STD={j:['b0'],o:['b2','b4'],c:['b7','b1','b6'],b:['b1'],p:['b9'],m:['b8'],ctr:['b11'],fijo:['b10'],...CRUZ,x:'a0+',y:'a1+',mx:'a2+',my:'a3+'};
+const fabrica=q=>{if(q.mapping==='standard')return STD;const my=q.axes.length>5?'a5+':'a3+',e={p:['b9'],m:['b8'],ctr:['b11'],fijo:['b10'],ar:[],ab:[],iz:[],de:[],x:'a0+',y:'a1+',mx:'a2+',my};
+ return/054c|sony/i.test(q.id)?{...e,j:['b1'],o:['b0','b4'],c:['b7','b2','b6'],b:['b2']}:{...e,j:['b2'],o:['b3','b4'],c:['b7','b1','b6'],b:['b1']}};
+const arma=(r,q)=>{const s=q.mapping==='standard',f=/054c|sony|dualsense|dualshock|playstation/i.test(q.id)?'ps':/057e|nintendo|joy-?con|pro controller/i.test(q.id)?'nin':s?'xbox':'',m={...fabrica(q)},c=CFG.mandos[q.id];
+ if(c){const u=new Set(Object.values(c));for(const k of ACC)m[k]=m[k].filter(z=>!u.has(z));for(const k in c)m[k]=ACC.includes(k)?[c[k]]:c[k];if(c.c)m.b=[c.c]}
+ r.m=m;r.std=s;r.nom='Control'+({ps:' de PlayStation',nin:' de Nintendo',xbox:/xbox|xinput|045e/i.test(q.id)?' de Xbox':''}[f]||'');
+ const n=k=>{const z=m[k][0];return!z?'':z[0]==='a'?'el gatillo':s&&BOT[f][+z.slice(1)]||'botón '+(+z.slice(1)+1)};r.t={j:n('j'),o:n('o'),c:n('c'),b:n('b'),p:n('p'),m:n('m')}};
+const val=(q,z)=>{if(!z)return 0;const i=parseInt(z.slice(1));if(z[0]==='b'){const b=q.buttons[i];return b?max(b.value,b.pressed?1:0):0}return(q.axes[i]||0)*(z.endsWith('-')?-1:1)};
+/* palanca con zona muerta redonda: el centro flojo no mueve nada y el borde llega siempre al máximo */
+const pal=(q,a,b)=>{const x=val(q,a),y=val(q,b),l=hypot(x,y),k=l<.17?0:min(1,(l-.17)/.75)/l;return[x*k,y*k]};
+const pinta=()=>{for(const e of document.querySelectorAll('[data-t]'))e.textContent=tecla[e.dataset.t]};
+let avA;const aviso=(t,s=3.4)=>{$('aviso').textContent=t;avA?.cancel();avA=$('aviso').animate([{opacity:0},{opacity:1,offset:.08},{opacity:1,offset:.9},{opacity:0}],{duration:s*1000})};
+const setMando=v=>{if(v===mando)return;mando=v;if(!v){pad.x=pad.y=0;pad.run=pad.fijo=false;if(pad.h)pad.h=hold=false}else gyro.yaw=gyro.pitch=0;document.body.classList.toggle('conmando',v);drawCfg();if(v){const c=capa();if(c&&!c.contains(document.activeElement))mueve(c,0,1)}};
+sacude=n=>{const v=navigator.getGamepads()[pad.i]?.vibrationActuator,f=clamp(n/120,.12,1);try{const p=v?.playEffect?v.playEffect('dual-rumble',{duration:clamp(n*2.2,45,380),strongMagnitude:n>25?f:0,weakMagnitude:min(1,.25+f*.6)}):v?.pulse?.(f,n*2);p?.catch?.(()=>{})}catch(e){}};
+
+/* menús: la cruz o la palanca mueven el foco, un botón elige y otro vuelve */
+const capa=()=>$('cred').open?$('cred'):['asig','tip','cfg','card','menu'].map($).find(e=>!e.classList.contains('hide'));
+const enfoca=e=>{e?.focus({preventScroll:true});e?.scrollIntoView({block:'nearest'})};
+const mueve=(c,dx,dy)=>{const a=document.activeElement,L=[...c.querySelectorAll('button,a[href],input')].filter(e=>!e.disabled&&e.getClientRects().length);if(!L.includes(a))return enfoca(L.find(e=>e.classList.contains('go'))||L[0]);
+ if(a.type==='range'&&dx){a.value=+a.value+dx*.05;a.dispatchEvent(new Event('input',{bubbles:true}));return}
+ const r=a.getBoundingClientRect(),sep=(p,q,s,t)=>max(0,s-q,p-t);let m=1e9,s=null;
+ for(const e of L){const q=e.getBoundingClientRect(),d=dx>0?q.left-r.right:dx<0?r.left-q.right:dy>0?q.top-r.bottom:r.top-q.bottom,l=dx?sep(r.top,r.bottom,q.top,q.bottom):sep(r.left,r.right,q.left,q.right);if(e===a||d<-8||dx&&l)continue;
+  const v=d+l*1.5+(dx?0:abs(q.left+q.right-r.left-r.right)*.08);if(v<m){m=v;s=e}}
+ if(!s&&dx&&c.id!=='cfg')s=L[L.indexOf(a)+dx];if(s)enfoca(s)};
+const menuPad=(nu,on,[x,y],my,dt)=>{const c=capa();if(!c)return;const pausa=c.id==='card'&&G.mode==='pause',g=c.id+pausa+tecla.j;
+ if(g!==pad.g){pad.g=g;$('guia').innerHTML='<kbd></kbd> Elegir'+(pausa||c.id==='cfg'||c.id==='tip'?' <kbd></kbd> Volver':'');[...$('guia').children].forEach((k,i)=>k.textContent=tecla[i?'b':'j'])}
+ if(pad.f!==document.activeElement){pad.f?.classList.remove('foco');pad.f=document.activeElement;pad.f.classList.add('foco')} /* :focus no se ve si la ventana perdió el foco */
+ let dx=on.de-on.iz,dy=on.ab-on.ar;if(!dx&&!dy&&hypot(x,y)>.5){if(abs(x)>abs(y))dx=Math.sign(x);else dy=Math.sign(y)}if(dx)dy=0;
+ const d=dx*3+dy;if(d!==pad.d){pad.d=d;pad.rep=.42;if(d)mueve(c,dx,dy)}else if(d&&(pad.rep-=dt)<0){pad.rep=.12;mueve(c,dx,dy)}
+ if(abs(my)>.2)c.scrollBy(0,my*900*dt);
+ if(nu('j')){const a=document.activeElement;if(c.contains(a)&&a!==c)a.click();else mueve(c,0,1)}
+ else if(nu('b')){if(c.id==='cred')c.close();else if(c.id==='tip')$('tipok').click();else if(c.id==='cfg')closeCfg();else if(pausa)$('c1').click()}
+ else if(nu('p')){if(pausa)$('c1').click();else if(c.id==='menu')$('play').click()}};
+
+/* configurar botones: se aprieta uno por uno; lo que el control no tenga se saltea solo */
+const PASOS=[['j','Apretá el botón para saltar','También va a servir para elegir en los menús.'],['o','Apretá el botón para olfatear',''],['c','Apretá el botón para correr','También va a servir para volver atrás en los menús.'],['p','Apretá el botón de pausa',''],
+ ['x','Mové la palanca de caminar a la derecha',''],['y','Ahora la misma palanca, hacia arriba',''],['mx','Mové la palanca de mirar a la derecha','Si tu control tiene una sola palanca, esperá y se saltea.'],['my','Ahora la misma palanca, hacia arriba','']];
+let as=null;const paso=n=>{as.n=n;as.t=12;as.q=0;as.base=null;if(n>=PASOS.length)return finAs(true);$('asq').textContent=PASOS[n][1];$('asp').textContent=PASOS[n][2]};
+const finAs=ok=>{const r=PADS[pad.i],q=navigator.getGamepads()[pad.i];if(ok&&r&&q&&Object.keys(as.m).length){CFG.mandos[q.id]=as.m;saveCfg();arma(r,q);tecla=r.t;pinta()}as=null;pad.g='?';$('asig').classList.add('hide');drawCfg();enfoca($('padcfg'));aviso(ok?'Listo, los botones quedaron guardados':'No se cambió nada')};
+const asTick=(q,dt)=>{as.t-=dt;$('asn').textContent=`${as.n+1} de ${PASOS.length} · se saltea en ${max(0,Math.ceil(as.t))}`;if(as.t<=0)return paso(as.n+1);
+ const A=[...q.axes],B=q.buttons.map(b=>b.value>.5||b.pressed);if(!as.base){const quieto=!B.some(b=>b)&&as.a?.every((v,i)=>abs(v-A[i])<.06);as.a=A;as.q=quieto?as.q+dt:0;if(as.q>.25)as.base=A;return}
+ const k=PASOS[as.n][0],eje=as.n>3,us=Object.values(as.m);let z='';if(!eje){const i=B.indexOf(true);if(i>=0)z='b'+i}
+ if(!z){let i=-1,m=.6;A.forEach((v,j)=>{const d=abs(v-as.base[j]);if(d>m&&abs(v)<=1.01){m=d;i=j}});if(i>=0){const s=A[i]>as.base[i];z='a'+i+((k==='y'||k==='my'?!s:s)?'+':'-')}}
+ if(!z)return;if(us.some(u=>eje?parseInt(u.slice(1))===parseInt(z.slice(1))&&u[0]==='a':u===z)){$('asp').textContent='Ese ya lo usaste: probá con otro.';as.base=null;as.q=0;return}
+ as.m[k]=z;buzz(30);paso(as.n+1)};
+$('padcfg').onclick=()=>{if(!PADS[pad.i])return;as={m:{}};$('asig').classList.remove('hide');$('asc').focus({preventScroll:true});paso(0)};$('aso').onclick=()=>paso(as.n+1);$('asc').onclick=()=>finAs(false);
+$('padfab').onclick=()=>{const r=PADS[pad.i],q=navigator.getGamepads()[pad.i];if(!r||!q)return;delete CFG.mandos[q.id];saveCfg();arma(r,q);tecla=r.t;pinta();drawCfg();enfoca($('padcfg'));aviso('Volvieron los botones de siempre')};
+
+const perdido=()=>{const j=G.mode==='play';delete PADS[pad.i];pad.i=-1;if(as)finAs(false);if(j&&mando)pause();const m=mando;setMando(false);drawCfg();if(m){aviso('Se desconectó el control');if(j)$('cp').textContent='Se desconectó el control. Volvé a conectarlo y apretá un botón, o seguí con el teclado y el mouse.'}};
+const leeMando=dt=>{let L;try{L=navigator.getGamepads?.()}catch(e){}if(!L)return;if(pad.i>=0&&!L[pad.i]?.connected)perdido();
+ for(const q of L){if(!q?.connected||q.buttons.length+q.axes.length<4)continue;let r=PADS[q.index],B=q.buttons.map(b=>b.pressed),nv=false;
+  if(!r||r.id!==q.id){r=PADS[q.index]={id:q.id,B:[],base:[...q.axes],ya:null};arma(r,q)}
+  nv=B.some((b,i)=>b&&!r.B[i])||['x','y','mx','my'].some(k=>{const i=parseInt(r.m[k].slice(1)),v=q.axes[i]||0;return abs(v)>.5&&(r.std||abs(v-r.base[i])>.4)});r.B=B;
+  if(nv&&(pad.i!==q.index||!mando)){const otro=pad.i!==q.index;pad.i=q.index;pad.g='?';tecla=r.t;pinta();setMando(true);drawCfg();pad.nu=G.mode!=='play';if(otro)aviso(r.std||CFG.mandos[q.id]?r.nom+' listo':'Control listo. Si algún botón no coincide, configuralo en Ajustes',r.std?2.6:5)}}
+ const q=L[pad.i],r=PADS[pad.i];if(!q||!r)return;if(as)return asTick(q,dt);
+ const m=r.m,on={};for(const k of ACC)on[k]=m[k].some(z=>val(q,z)>.4);
+ if(!r.std&&q.axes.length>9){const h=(q.axes[9]+1)*3.5,i=Math.round(h);if(i>=0&&i<8&&abs(h-i)<.12){on.ar||=i<2||i>6;on.de||=i>0&&i<4;on.ab||=i>2&&i<6;on.iz||=i>4}}
+ const ya=r.ya||on,nu=k=>on[k]&&!ya[k];r.ya=on;if(!mando||pad.nu)return pad.nu=false; /* el primer botón solo despierta al control */
+ const mv=pal(q,m.x,m.y),[lx,ly]=pal(q,m.mx,m.my);
+ if((G.mode==='play'||G.mode==='cine')&&pad.g){pad.g='';$('guia').textContent=''}
+ if(G.mode==='play'){pad.d=0;pad.x=clamp(mv[0]+on.de-on.iz,-1,1);pad.y=clamp(mv[1]+on.ab-on.ar,-1,1);
+  if(nu('fijo'))pad.fijo=!pad.fijo;if(hypot(pad.x,pad.y)<.2)pad.fijo=false;pad.run=on.c||pad.fijo;
+  if(nu('j')){P.buf=.14;hold=pad.h=true}else if(!on.j&&pad.h)pad.h=hold=false;
+  if(nu('o'))olfatea();if(nu('ctr'))P.ctr=.5;if(nu('m'))mute();
+  /* mirar: despacio cerca del centro para apuntar, rápido en el borde */
+  const l=hypot(lx,ly),g=l**.7*CFG.jsens,k=1-exp(-dt*20);pad.vx=lerp(pad.vx,lx*g*3.1,k);pad.vy=lerp(pad.vy,ly*g*2.1,k);P.yaw-=pad.vx*dt;P.pitch=clamp(P.pitch-pad.vy*dt*(CFG.inv?-1:1),-1.35,1.45);
+  if(nu('p'))pause();return}
+ pad.x=pad.y=pad.vx=pad.vy=0;pad.run=false;if(pad.h)pad.h=hold=false;
+ if(G.mode==='cine'){if(nu('j')&&st0>.4)nextShot();else if(nu('p'))$('skip').click()}else menuPad(nu,on,mv,ly,dt)};
+/* teclado, mouse o dedo: se vuelve a lo de siempre */
+addEventListener('pointerdown',e=>{if(e.isTrusted)setMando(false);if(!S.vivo()&&away()){S.hush(false);N.hush(false)}},true);
+addEventListener('keydown',e=>{if(!mando||!/^(Key[WASDE]|Arrow|Space|Shift|Tab|Enter)/.test(e.code))return;setMando(false);if(G.mode==='play'&&!touch&&!locked&&!drag)tryLock()},true);
+
 /* ---------- trepar ---------- */
 const grabTree=(t,a)=>{P.pl=false;P.tree=t;P.ta=a;P.br=null;P.vx=P.vz=P.vy=0;P.ground=true;P.airT=0;P.wet=false;P.ease=.55;P.aim=.8;S.step(true);buzz(10);spP.v-=.8;const k=trunkAt(t,P.y-t.y,a);bits(k.x+cos(a)*k.r,P.y+.5,k.z+sin(a)*k.r,6,0);if(!once('h1')&&!G.tipUp){G.tipUp=1;pop('Mirá para abajo o retrocedé para bajar')}};
 const tryGrab=(wx,wz)=>{for(const t of climbs){if(hypot(P.x-t.x,P.z-t.z)>t.far)continue;const h=P.y-t.y;if(h<-.6||h>t.top-.2)continue;let k=trunkAt(t,h,0);const a=atan2(P.z-k.z,P.x-k.x),d=hypot(P.x-k.x,P.z-k.z);k=trunkAt(t,h,a);
@@ -1749,8 +1857,8 @@ const climb=(dt,ix,iz)=>{const t=P.tree,dot=sin(P.yaw+P.ta),bag=1-G.bag.length*.
 /* ---------- jugador ---------- */
 const WALK=6.2,RUN=12.6,GRAV=27,JUMP=11.2;
 const movePlayer=dt=>{
-  let ix=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stick.x,iz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+stick.y;const l=hypot(ix,iz);if(l>1){ix/=l;iz/=l}
-  const wants=(keys.ShiftLeft||keys.ShiftRight||stick.run)&&l>.2;P.run=wants&&!P.tired&&P.stam>0;
+  let ix=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+stick.x+pad.x,iz=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0)+stick.y+pad.y;const l=hypot(ix,iz);if(l>1){ix/=l;iz/=l}
+  const wants=(keys.ShiftLeft||keys.ShiftRight||stick.run||pad.run)&&l>.2;P.run=wants&&!P.tired&&P.stam>0;
   if(P.run){P.stam-=dt*.18;P.rest=.55;if(P.stam<=0){P.stam=0;P.tired=true}}else{P.rest-=dt;if(P.rest<0)P.stam=min(1,P.stam+dt*(P.hide?.4:.24));if(P.tired&&P.stam>.3)P.tired=false}
   P.cool-=dt;P.nudge=max(0,P.nudge-dt*1.2);if(P.ease>0){P.ease-=dt;P.pitch+=(P.aim-P.pitch)*(1-exp(-dt*9))}
   if(P.turnT>0){P.turnT-=dt;P.yaw+=angDiff(P.turnA,P.yaw)*(1-exp(-dt*13));const q=1-exp(-dt*11),[a,b,c]=P.mt;P.x+=(a-P.x)*q;P.y+=(b-P.y)*q;P.z+=(c-P.z)*q;P.spd=3;P.buf-=dt;return}
@@ -1864,7 +1972,7 @@ const cerco=(dt,t)=>{const r=dt/lento,h=hawks[0];G.ct+=r;let l=1,ya=false;
 const salta=()=>{const h=hawks[0];$('ahoral').textContent='';G.cp='vuela';G.vuela=true;G.ct=0;h.di=0;G.peli={t:0,x:P.x,y:P.y,z:P.z};document.body.dataset.peli='1';const d=hypot(h.aim.x-h.p.x,h.aim.y-h.p.y,h.aim.z-h.p.z);h.vel=max(14,d/.45);
   Object.assign(P,{buf:0,ground:false,br:null,vx:CT.hx*11,vz:CT.hz*11,vy:6.5,yaw:CT.yaw,pitch:-.05,airT:.05,cool:2,hide:''});S.jump();buzz(40);bits(P.x,P.y+.2,P.z,12,1);N.say('v5')};
 const llega=()=>{delete document.body.dataset.peli;lento=1;Object.assign(G,{st:'',cp:'',peli:null,gracia:0,sp:null});estr.visible=false;hawks.forEach(h=>{if(h.st==='pica'||h.st==='mareo'){h.st='climb';h.root.rotation.set(0,0,0)}h.cool=14;h.sus=0});cats.forEach(c=>{c.gu=null;catHome(c)});
-  cine('cine',ATERRIZA,()=>{spawn();for(const k of['acorn','berry','nut'])while(G.bag.length<CHEEKS&&canPick(k))G.bag.push(k);showBag();showObj();if(!G.bag.length&&total()>=NTOT)return end();go();setTimeout(()=>G.mode==='play'&&pop(touch?'En el aire, mantené Saltar para planear':'En el aire, mantené Espacio para planear'),600)})};
+  cine('cine',ATERRIZA,()=>{spawn();for(const k of['acorn','berry','nut'])while(G.bag.length<CHEEKS&&canPick(k))G.bag.push(k);showBag();showObj();if(!G.bag.length&&total()>=NTOT)return end();go();setTimeout(()=>G.mode==='play'&&pop(dice('En el aire, mantené Saltar para planear','En el aire, mantené Espacio para planear',`En el aire, mantené ${bot('j')} para planear`)),600)})};
 
 /* ---------- captura, depósito y final ---------- */
 const caught=who=>{if(G.mode!=='play')return;G.mode='caught';G.caughtT=0;G.lives--;const n=G.bag.length;G.bag=[];S.hit();{const q=who.p||who,dx=P.x-(q.x??P.x),dz=P.z-(q.z??P.z),d=hypot(dx,dz)||1;P.gx=dx/d;P.gz=dz/d}PATAS.gesto('golpe');showHearts(1);showBag();
@@ -1872,7 +1980,7 @@ const caught=who=>{if(G.mode!=='play')return;G.mode='caught';G.caughtT=0;G.lives
 const updCaught=dt=>{G.caughtT+=dt;const t=G.caughtT;$('black').style.opacity=t<1.9?smooth(.25,.7,t):1-smooth(1.9,2.5,t);
   if(t>1.8&&!G.moved){G.moved=true;if(G.lives>0)spawn()}
   if(t>1.8&&G.lives<=0){G.moved=false;lose('g4','Así no terminaba')}
-  else if(t>2.5){G.moved=false;G.mode='play';$('black').style.opacity=0;pop(G.lives===1?'Última vida':'Te quedan 2 vidas');if(!touch&&!drag&&!locked)pause()}};
+  else if(t>2.5){G.moved=false;G.mode='play';$('black').style.opacity=0;pop(G.lives===1?'Última vida':'Te quedan 2 vidas');if(suelto())pause()}};
 const updFood=dt=>{const g=gleam.geometry.attributes.position,t=U.uT.value;let near=false;
   foods.forEach((f,i)=>{if(!f.spot){f.t-=dt;if(f.t<=0)place(f)}
     if(f.spot){const s=f.spot,d=hypot(s.x-P.x,s.z-P.z);f.m.visible=d<64;if(f.k==='berry')f.m.geometry=d<14?moraG:moraL;g.setXYZ(i,s.x,f.bur&&!OL.on?-99:s.y+.95+sin(t*2+i)*.1,s.z);
@@ -1893,8 +2001,8 @@ const updHud=dt=>{let dg=0,m='',bad=false;const hi=P.hi,all=[...cats.filter(c=>!
   for(let i=all.length;i<6;i++)arcs[i].style.opacity=0;
   if(P.hide)dg*=.35;G.danger=lerp(G.danger,max(0,dg),1-exp(-dt*5));
   if(hunted&&!P.hide){m=hunted;bad=true}else if(P.hide==='arbusto'||P.hide==='copa')m='Escondida entre las hojas';else if(P.hide==='nido')m=G.bag.length?'Guardando la comida…':'En casa, a salvo';
-  else if(all.some(e=>!e.p&&e.sus>.3&&e.st!=='chase')){m='Algo te está mirando';bad=true}else if(P.wet)m='Acá no entran los gatos';else if(P.nudge>.45)m=touch?'Tocá Correr y avanzá para trepar':'Corré contra el tronco para trepar';else if(hawks.some(h=>!h.off&&h.d<11&&!P.cover)){m='Hay una sombra encima tuyo';bad=true}else if(G.bag.length===CHEEKS)m='Cachetes llenos: seguí la flecha a casa';else if(OL.on)m=rastro().tr?'El olor de Pipo: seguí la cinta':G.ch===4&&!G.gold?'Huele a oro: seguí la cinta':tg.home?'Huele a casa':'Huele rico: seguí la cinta';
-  if(G.st==='cerco'){bad=false;m=G.cp==='espera'?(G.int?'Ahí vuelve… esperá a que se tire':'Escondida entre las hojas. Todavía no saltes…'):G.cp==='pica'?'':G.peli?'':P.ground?'¡Corré a casa!':P.pl&&(hold||G.gracia>0)?'¡Estás volando! Girá para apuntar a casa':'¡Mantené apretado el salto!';$('ahoral').textContent=touch?'Tocá Saltar y no lo sueltes':'Apretá Espacio y no lo sueltes'}else if(P.pl)m='';
+  else if(all.some(e=>!e.p&&e.sus>.3&&e.st!=='chase')){m='Algo te está mirando';bad=true}else if(P.wet)m='Acá no entran los gatos';else if(P.nudge>.45)m=dice('Tocá Correr y avanzá para trepar','Corré contra el tronco para trepar',`Corré con ${bot('c')} contra el tronco para trepar`);else if(hawks.some(h=>!h.off&&h.d<11&&!P.cover)){m='Hay una sombra encima tuyo';bad=true}else if(G.bag.length===CHEEKS)m='Cachetes llenos: seguí la flecha a casa';else if(OL.on)m=rastro().tr?'El olor de Pipo: seguí la cinta':G.ch===4&&!G.gold?'Huele a oro: seguí la cinta':tg.home?'Huele a casa':'Huele rico: seguí la cinta';
+  if(G.st==='cerco'){bad=false;m=G.cp==='espera'?(G.int?'Ahí vuelve… esperá a que se tire':'Escondida entre las hojas. Todavía no saltes…'):G.cp==='pica'?'':G.peli?'':P.ground?'¡Corré a casa!':P.pl&&(hold||G.gracia>0)?'¡Estás volando! Girá para apuntar a casa':'¡Mantené apretado el salto!';$('ahoral').textContent=dice('Tocá Saltar y no lo sueltes','Apretá Espacio y no lo sueltes',`Apretá ${bot('j')} y no lo sueltes`)}else if(P.pl)m='';
   say(m,bad);
   G.beat-=dt;if(G.danger>.16&&G.beat<=0){G.beat=lerp(1.15,.42,G.danger);G.pulse=1;S.beat(G.danger)}G.pulse=max(0,G.pulse-dt*2.6);
   $('danger').style.opacity=G.danger<.05?0:(G.danger*(calm?.6:.38+.55*G.pulse)).toFixed(3);$('cover').style.opacity=P.hide==='arbusto'||P.hide==='copa'?.85:0;
@@ -1975,7 +2083,7 @@ const tick=dt=>{const live=G.mode==='play';
   if(live){G.time+=dt;story.tick(dt,U.uT.value);if(G.mode!=='play')return;G.calm-=dt;turnTick(dt);const n=Math.ceil(dt/.0125);for(let i=0;i<n;i++)movePlayer(dt/n)}
   playerState();if(live)updPipo(dt,U.uT.value);const n=Math.ceil(dt/.025);for(let i=0;i<n;i++){for(const c of cats)if(!c.off)updCat(c,dt/n,G.mode==='play'&&!P.hi&&!P.pl&&!(P.tree&&P.y-c.y>2.6));for(const h of hawks)if(!h.off)updHawk(h,dt/n,G.mode==='play')}
   if(G.mode==='caught')updCaught(dt);updFood(dt);if(!away())updHud(dt)};
-const frame=now=>{requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;if(G.st!=='cerco'||G.mode!=='play')lento=1;const dt=clamp(raw,.001,.05)*lento,run=G.mode==='play'||G.mode==='caught'||away();if(G.mode==='over')N.tick(dt);if(G.mode!=='play'){S.aire(0);$('ahora').classList.remove('on')}if(run||G.mode==='over'||G.mode==='win')M.tick();
+const frame=now=>{requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;leeMando(clamp(raw,.001,.05));if(G.st!=='cerco'||G.mode!=='play')lento=1;const dt=clamp(raw,.001,.05)*lento,run=G.mode==='play'||G.mode==='caught'||away();if(G.mode==='over')N.tick(dt);if(G.mode!=='play'){S.aire(0);$('ahora').classList.remove('on')}if(run||G.mode==='over'||G.mode==='win')M.tick();
   if(run){U.uT.value+=dt;tick(dt);updCam(dt,U.uT.value);updOlf(dt,U.uT.value);post.olf(OL.a);if(G.mode==='play')pisadas.yo();updWorld(dt,U.uT.value);updFx(dt);if(G.mode!=='menu')S.amb(U.uT.value)}
   ren.shadowMap.autoUpdate=level<2||(tock=!tock);
   post.render();
