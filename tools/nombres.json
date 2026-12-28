@@ -1,10 +1,6 @@
 {
  "_": "Los que la abuela sabe decir. Un apodo en 'usa' presta las líneas que no están en 'propias'. index.html tiene la misma lista en NOMBRES.",
- "nombres": [
-  "Lila",
-  "Fausti",
-  "Faustino"
- ],
+ "nombres": ["Lila", "Fausti", "Faustino", "Toto", "Pancho", "Benja", "Santi", "Nico", "Juanpi", "Sofi", "Cata", "María", "Emma", "Martina", "Emilia", "Julieta", "Juan", "Mateo", "Felipe", "Lorenzo", "Benjamín", "Isabella", "Catalina", "Sofía", "Olivia", "Santiago", "Joaquín", "Valentina", "Delfina", "Victoria", "Josefina", "Francisco", "Bautista", "Thiago", "Facundo", "Juana", "Lucía", "Clara", "Alfonsina", "Camila", "Agustín", "Nicolás", "Tomás", "Bruno", "Santino", "Lautaro", "Salvador", "Tomi", "Facu", "Agus", "Joaco", "Feli", "Mati", "Nacho", "Juli", "Delfi", "Cami", "Vale", "Guada"],
  "propias": {
   "faustino": {
    "hola": "Hola, Faustino. ¿O te digo Fausti? Vení, acomodate bien cerquita, que te voy a contar un cuento. Es el cuento de una ardilla muy chiquita, y muy valiente.",

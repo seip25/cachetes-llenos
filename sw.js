@@ -1,5 +1,5 @@
 /* Deja el juego listo para abrir sin conexión. Al cambiar archivos, subí el número de VERSION. */
-const VERSION = 'cachetes-13';
+const VERSION = 'cachetes-14';
 const THREE_JS = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
 const BASE = ['./', 'manifest.json', 'iconos/icono-192.png', 'iconos/icono-512.png', 'modelos/bosque.js', 'modelos/texturas.js', THREE_JS];
 // las que dicen un nombre (audio/<nombre>/) se guardan recién al usarlas

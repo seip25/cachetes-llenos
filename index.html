@@ -1555,7 +1555,7 @@ const GUION={
 const SOLO_LEIDA=new Set(Object.keys(GUION).slice(Object.keys(GUION).indexOf('hola')));
 /* nombres que la abuela sabe decir: audio/<clave>/<línea>.mp3 (se graban con tools/voces.py --nombre). Con cualquier otro dice "mi amor" */
 const sinTilde=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const NOMBRES=Object.fromEntries('Lila Fausti Faustino'.split(' ').map(n=>[sinTilde(n),n])),CON_NOMBRE=['hola','cap4','gato1','halcon4','esconde3','esquiva3','salto2','s0a','fin1'];
+const NOMBRES=Object.fromEntries('Lila Fausti Faustino Toto Pancho Benja Santi Nico Juanpi Sofi Cata María Emma Martina Emilia Julieta Juan Mateo Felipe Lorenzo Benjamín Isabella Catalina Sofía Olivia Santiago Joaquín Valentina Delfina Victoria Josefina Francisco Bautista Thiago Facundo Juana Lucía Clara Alfonsina Camila Agustín Nicolás Tomás Bruno Santino Lautaro Salvador Tomi Facu Agus Joaco Feli Mati Nacho Juli Delfi Cami Vale Guada'.split(' ').map(n=>[sinTilde(n),n])),CON_NOMBRE=['hola','cap4','gato1','halcon4','esconde3','esquiva3','salto2','s0a','fin1'];
 const APODO={faustino:'fausti'},PROPIAS={"faustino": {"hola": "Hola, Faustino. ¿O te digo Fausti? Vení, acomodate bien cerquita, que te voy a contar un cuento. Es el cuento de una ardilla muy chiquita, y muy valiente.", "halcon4": "Agachate, Faustino, que pasa el halcón.", "s0a": "¿Te está gustando el cuento, Faustino? Esperá, que ahora viene lo mejor."}}; // a Faustino le dice Fausti, salvo en estas
 for(const n in NOMBRES)for(const i of CON_NOMBRE)if(!APODO[n])GUION[n+'/'+i]=i==='salto2'?GUION[i].replace('bien!',`bien, ${NOMBRES[n]}!`):GUION[i].replace(/mi (amor|cielo)/,NOMBRES[n]);
 for(const n in PROPIAS)for(const i in PROPIAS[n])GUION[n+'/'+i]=PROPIAS[n][i];
