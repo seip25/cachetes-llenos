@@ -1,7 +1,7 @@
 """Graba la voz de la narradora a partir de tools/guion.json.
 
 Uso:  pip install qwen-tts soundfile scipy torch     (con placa de video; 6 GB alcanzan)
-      python tools/voces.py CARPETA_DE_TRABAJO [id ...] [--a CARPETA_DE_SALIDA]
+      python tools/voces.py CARPETA_DE_TRABAJO [id ...] [--a CARPETA_DE_SALIDA] [--nombre Lila]
 
 Modelo: Qwen3-TTS-12Hz-1.7B-VoiceDesign (licencia Apache 2.0), que se baja solo de Hugging Face.
 
@@ -16,6 +16,8 @@ Modelo: Qwen3-TTS-12Hz-1.7B-VoiceDesign (licencia Apache 2.0), que se baja solo 
    unidas de dos tomas, en una pausa. v4 y f3 se eligieron a mano entre más tomas: "Quietita" escrita con
    qu sale "cuietita", como quiet en inglés (por eso está en SUENA), y en "versión" la r tiene que dar un
    golpecito y la o no puede abrirse. La medida de acento de acá no detecta ninguna de las dos cosas.
+Con --nombre graba solo las líneas que llaman a quien escucha, con ese nombre en lugar de "mi amor", en audio/<nombre>/.
+   Después hay que sumarlo a NOMBRES en index.html y a VOCES en sw.js.
 Para cambiar de voz: borrá tools/abuela.pt, cambiá SEMILLA o ABUELA y usá otra carpeta de trabajo.
 """
 import json, os, re, sys, time, warnings
@@ -25,8 +27,15 @@ from scipy.signal import lfilter, medfilt, resample_poly
 
 warnings.filterwarnings("ignore"); raiz = Path(__file__).resolve().parent.parent
 trab = Path(sys.argv[1]); (trab / "tomas").mkdir(parents=True, exist_ok=True)
-guion = json.loads((raiz / "tools/guion.json").read_text(encoding="utf-8")); tonos = json.loads((raiz / "tools/tonos.json").read_text(encoding="utf-8")); destino = Path(sys.argv[sys.argv.index("--a") + 1]) if "--a" in sys.argv else raiz / "audio"; ids = [x for x in sys.argv[2:] if x in guion] or list(guion)
-SEMILLA, FRASE, TOMAS, LOTE = 21, "i2", 5, 10
+FRASE_REF = "i2"
+guion = json.loads((raiz / "tools/guion.json").read_text(encoding="utf-8")); tonos = json.loads((raiz / "tools/tonos.json").read_text(encoding="utf-8"))
+if "--nombre" in sys.argv:
+    import unicodedata; NOMBRE = sys.argv[sys.argv.index("--nombre") + 1]; clave = "".join(c for c in unicodedata.normalize("NFD", NOMBRE.lower()) if not unicodedata.combining(c))
+    llama = {i: guion[i].replace("bien!", f"bien, {NOMBRE}!") if i == "salto2" else re.sub("mi (amor|cielo)", NOMBRE, guion[i], count=1) for i in "hola cap4 gato1 halcon4 esconde3 esquiva3 salto2 s0a fin1".split()}
+    guion = {**{FRASE_REF: guion[FRASE_REF]}, **{f"{clave}/{i}": t for i, t in llama.items()}}; tonos = {f"{clave}/{i}": tonos[i] for i in llama}
+destino = Path(sys.argv[sys.argv.index("--a") + 1]) if "--a" in sys.argv else raiz / "audio"; ids = [x for x in sys.argv[2:] if x in guion] or list(tonos)
+for i in ids: (trab / f"tomas/{i}").parent.mkdir(parents=True, exist_ok=True); (destino / i).parent.mkdir(parents=True, exist_ok=True)
+SEMILLA, FRASE, TOMAS, LOTE = 21, FRASE_REF, 5, 10
 SUENA = {"viento": "biento", "Quietita": "Kietita", "quietita": "kietita"}     # cómo escribírsela a la voz para que la diga bien; los subtítulos no cambian
 ABUELA = ("A sweet old Argentine storyteller woman in her sixties with a natural Buenos Aires accent, speaking softly by the fireplace. Mellow low female voice, a little raspy, full of affection and mischief. "
           "She lingers on magical words, speeds up when excited, lowers to a near whisper for secrets. Spontaneous, intimate, never flat, never reading like a machine.")

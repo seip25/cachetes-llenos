@@ -291,14 +291,14 @@ body.auto #dot,body.auto #vit,body.auto #touch{display:none!important}
 <div id="cfg" class="screen hide" role="dialog" aria-label="Ajustes"><div><h2>Ajustes</h2><div id="cfgb"></div><div class="end"><button id="cfgok" class="go">Listo</button><button class="alt fsb" type="button">Pantalla completa</button></div></div></div>
 
 <dialog id="hdlg" aria-labelledby="hdlgt"><div><h2 id="hdlgt">Historia leída</h2>
-  <p>Canela recorre todo el cuento sola mientras te van hablando y contando la aventura. Si el niño toca teclas, el mouse o la pantalla, puede hacer como que juega sin perder nunca.</p>
+  <p>Canela recorre todo el cuento sola, y la abuela lo va contando de principio a fin. Si el niño toca teclas, el mouse o la pantalla, puede hacer como que juega sin perder nunca.</p>
   <label class="hl" for="hnino">¿Cómo se llama quien escucha el cuento?</label>
-  <div class="hrow"><input id="hnino" type="text" maxlength="24" autocomplete="given-name" placeholder="Ej: Lila (opcional)" aria-describedby="hvozinfo"><button id="htest" type="button">Probar voz</button></div>
-  <small id="hvozinfo">Usamos la voz del navegador para decir el nombre junto con la narradora del cuento.</small>
+  <div class="hrow"><input id="hnino" type="text" maxlength="24" autocomplete="given-name" placeholder="Opcional" aria-describedby="hvozinfo"><button id="htest" type="button">Probar voz</button></div>
+  <small id="hvozinfo">La abuela te cuenta todo el cuento con su voz. El nombre aparece escrito en los carteles.</small>
   <span class="hl" style="display:block;font-weight:800;font-size:15px;margin:0 0 6px">Empezar desde el capítulo</span>
   <div id="hch" role="group" aria-label="Capítulo inicial"><button type="button" data-ch="0" aria-pressed="true">Cap. 1</button><button type="button" data-ch="1" aria-pressed="false">Cap. 2</button><button type="button" data-ch="2" aria-pressed="false">Cap. 3</button><button type="button" data-ch="3" aria-pressed="false">Cap. 4</button><button type="button" data-ch="4" aria-pressed="false">Cap. 5</button></div>
   <label class="k" for="hjuega"><input type="checkbox" id="hjuega" checked>Dejar que toque teclas o la pantalla para jugar de mentira (saltitos y mirar alrededor)</label>
-  <label class="k" for="hvoz"><input type="checkbox" id="hvoz">Leer el nombre con la voz del navegador (si no, suena solo la abuela grabada)</label>
+  <label class="k" for="hvoz"><input type="checkbox" id="hvoz">Que los comentarios los lea la voz del navegador, que puede decir el nombre pero suena a robot</label>
   <div class="row"><button id="hgo" class="go" type="button">Empezar historia</button><button id="hno" class="alt" type="button">Cancelar</button></div></div></dialog>
 
 <dialog id="cred" aria-labelledby="credt"><div><h2 id="credt">Créditos</h2>
@@ -1456,25 +1456,126 @@ const GUION={
  "h0": "¿Y ese tronco? Una ardilla no se queda mirando un tronco. Una ardilla corre, y sube.",
  "h1": "Canela clavó las uñas en la corteza, y corrió para arriba, como si la pared fuera el piso.",
  "h2": "Arriba no llegan los gatos. Pero las ramas también tienen dueño. Y el dueño tiene alas.",
- "h3": "Las nueces más ricas siempre crecen donde da un poquito de miedo."
+ "h3": "Las nueces más ricas siempre crecen donde da un poquito de miedo.",
+ /* solo en la Historia leída: le habla a quien mira */
+ "hola": "Hola, mi amor. Vení, acomodate bien cerquita, que te voy a contar un cuento. Es el cuento de una ardilla muy chiquita, y muy valiente.",
+ "cap2": "Ahora hay que abrir bien los ojos. Si ves algo de Pipo entre las hojas, avisame.",
+ "cap3": "Vamos para el estanque, que seguro anda por ahí. ¿Vos sabés nadar? Canela, más o menos.",
+ "cap4": "Ya cae la tarde, mi cielo. Acompañame a llenar la despensa, que el invierno es largo.",
+ "cap5": "Abrigate, que ya empieza la nieve. Vamos a buscar la bellota dorada, vos y yo.",
+ "bellota1": "Mirá, otra bellota. Directo al cachete.",
+ "bellota2": "¿La viste? Bien redondita. Esa era de las buenas.",
+ "bellota3": "Una más. Canela las elegía como quien elige caramelos.",
+ "nuez1": "¡Una nuez bien grandota! Esa vale por dos.",
+ "nuez2": "¡Qué suerte! Una nuez. A Canela le brillaban los ojitos.",
+ "enterrada1": "¡Otra nuez escondida! ¿Viste qué bien trabaja esa nariz?",
+ "baya1": "Bayas rojas, mi amor. Dulces, dulces, y te dejan los bigotes pegoteados.",
+ "baya2": "Una baya. Canela comía una, y guardaba otra. Bueno, comía dos.",
+ "llenos1": "¡Cachetes llenos! Así no se puede ni hablar. A casa.",
+ "llenos2": "Ya no le entra ni una más. Mirá la cara que tiene. Vamos para casa.",
+ "llenos3": "Otra vez los cachetes como dos globos. Volvamos al árbol.",
+ "guarda1": "Una por una, todo bien guardado. A Canela le gustaba el orden.",
+ "guarda2": "¿Ves? La despensa se va llenando. Falta menos.",
+ "guarda3": "Canela guardó todo, lo contó con los deditos, y salió otra vez.",
+ "gato1": "Cuidado, mi amor, que hay un gato cerca. Vamos por otro lado.",
+ "gato2": "Uy, mirá quién anda ahí. Bigotes largos, y ganas de jugar. Mejor corramos.",
+ "gato3": "Un gato, un gato. Pasemos despacito, como si no estuviéramos.",
+ "gato4": "Otra vez ese gato. Qué cargoso, por favor. ¡Corré, Canela!",
+ "zorro1": "Ahí anda el zorro. ¿Le ves la cola naranja? Vamos, vamos, que no nos alcance.",
+ "zorro2": "Ojo con el zorro, que camina sin hacer ruido. Dame la mano, por las dudas.",
+ "zorro3": "El zorro otra vez. Muy elegante, sí. Pero mejor de lejos.",
+ "halcon1": "¿Viste esa sombra en el pasto? Es el halcón. ¡A esconderse!",
+ "halcon2": "Arriba, arriba. Mirá el cielo. Ahí viene el halcón. Busquemos un arbusto.",
+ "halcon3": "El halcón otra vez. Ese no se cansa nunca. Abajo de las hojas, rápido.",
+ "halcon4": "Agachate, mi amor, que pasa el halcón.",
+ "esconde1": "No hagas ruido, mi amor, que acá adentro no nos ve nadie.",
+ "esconde2": "Qué buen escondite. Se siente el olorcito a hojas, ¿no?",
+ "esconde3": "Aguantá la risa, mi amor, que si nos reímos nos encuentran.",
+ "esconde4": "Esperemos un poquito acá. Contá conmigo. Uno. Dos. Tres.",
+ "olfato1": "¿Ves esa cinta que flota en el aire? Es el olor de Pipo. Vamos a seguirla.",
+ "olfato2": "Seguí la cinta con el dedo, mi amor. ¿A dónde nos lleva?",
+ "tierra1": "Canela olfatea la tierra. Ahí abajo hay algo rico, vas a ver.",
+ "pista1": "Mirá adelante. ¿No es algo rojo, eso que se ve al lado del banco?",
+ "pista2": "¿Y eso que está ahí tirado? Vamos a ver.",
+ "pista3": "Esperá, esperá. ¿Qué es eso que se ve ahí?",
+ "pipo1": "Mirá para atrás. Ahí viene Pipo, a los saltitos.",
+ "pipo2": "Esperemos a Pipo, que tiene las patitas cortas.",
+ "pipo3": "Pipo se distrae con todo. Una hoja, una piedra, otra hoja. ¡Dale, Pipo!",
+ "dorada1": "¿Ves cómo brilla? Ahí está. La bellota dorada.",
+ "nieva1": "A casa, a casa, antes de que la nieve tape la puerta.",
+ "esquiva1": "¡Uy! Por un pelito. ¡Qué salto!",
+ "esquiva2": "¡Casi! Pero a Canela no la agarra cualquiera.",
+ "esquiva3": "¡Ay, qué susto! Dame la mano, mi amor. Ya pasó.",
+ "salto1": "¡Qué salto! ¿Ese lo hiciste vos?",
+ "salto2": "¡Muy bien! Así se ayuda a Canela.",
+ "salto3": "Con tu ayuda, Canela salta más alto.",
+ "fin1": "Y colorín colorado, este cuento se ha terminado. Gracias por acompañarme, mi amor. ¿Mañana me pedís otro?",
+ "s0a": "¿Cómo vas, mi amor? ¿Seguimos? Dale, seguimos.",
+ "s0b": "Yo, cuando era chica, también corría así. Bueno, casi así.",
+ "s0c": "Mirá qué lindo está el parque. ¿Sentís el olor a hojas secas?",
+ "s0d": "Canela tenía un secreto para no tener miedo. Se cantaba una canción bajito, y el miedo se aburría, y se iba.",
+ "s0e": "¿Te ayudo a buscar? Vos mirá para un lado, y yo miro para el otro.",
+ "s0f": "Las patitas de Canela eran tan livianas, que las hojas ni se enteraban de que había pasado.",
+ "s1a": "¿Sabés cómo elige una ardilla? Levanta la bellota, la sacude cerquita de la oreja, y si suena, no la quiere.",
+ "s1b": "El árbol hueco era la casa de Canela. Y antes fue la casa de su mamá. Y antes, la de su abuela.",
+ "s1c": "Escuchá las hojas secas. Así suena el otoño, cuando una ardilla camina por arriba.",
+ "s1d": "Canela corría con la cola bien parada. La cola le servía de paraguas, de frazada, y de timón.",
+ "s2a": "Pipo era así. Salía a buscar una nuez, y volvía con una piedra, dos palitos, y un amigo nuevo.",
+ "s2b": "Canela no estaba enojada. Bueno, un poquito sí. Pero más que nada, tenía ganas de darle un abrazo.",
+ "s2c": "¿Vos qué harías, si se te pierde un hermanito? Canela hizo lo mejor. Fue despacio, y miró todo.",
+ "s2d": "En ese banco se sentaba un señor a leer el diario. A veces se le caía un maní. Qué señor tan bueno.",
+ "s2e": "Las huellas de Pipo eran fáciles de reconocer. Dos pasitos, un salto. Dos pasitos, un salto.",
+ "s3a": "En el estanque vivía una rana que cantaba de noche. Cantaba horrible, la pobre, pero nadie se animaba a decirle.",
+ "s3b": "Canela se acordaba de cuando Pipo era bebé. Dormía adentro de media cáscara de nuez.",
+ "s3c": "Pipo caminaba con la panza para afuera, como un capitán. Un capitán con sueño.",
+ "s3d": "Ya falta poquito para casa. ¿Ves el árbol grande? Ahí adentro está calentito.",
+ "s4a": "¿Sabés por qué las hojas se ponen coloradas? Porque el sol, antes de irse, le da un beso a cada una.",
+ "s4b": "Las hormigas ya habían cerrado la puerta. Tenían un cartelito que decía: volvemos en primavera.",
+ "s4c": "El erizo pasó bostezando. Buenas noches, Canela. Pero si es de día, Erizo. Para mí ya es de noche, dijo, y se fue a dormir.",
+ "s4d": "Cuando hace frío, las ardillas duermen todas juntas, hechas una bolita. Y nadie sabe de quién es cada cola.",
+ "s4e": "Canela contaba la comida con los dedos. Y cuando se le acababan los de las manos, seguía con los de los pies.",
+ "s4f": "En el invierno no hay bellotas, ni bayas, ni nada. Por eso hay que guardar ahora, un poquito cada día.",
+ "s4g": "Había un búho viejo que sabía todo. Le preguntabas algo, y te contestaba siempre lo mismo: depende.",
+ "s4h": "Una vez, Canela guardó una nuez en un lugar tan secreto, tan secreto, que todavía la está buscando.",
+ "s4i": "El bosque nunca está callado del todo. Si prestás atención, siempre hay alguien masticando.",
+ "s4j": "A los gatos, en el fondo, les daba un poco de vergüenza. Tan grandes, y no podían alcanzar a una cosita así de chiquita.",
+ "s4k": "El zorro también tenía frío. Por eso caminaba tanto. Y para dormir, se tapaba la nariz con la cola.",
+ "s4l": "Las nubes venían gordas y blancas. La abuela de Canela decía: va a nevar, me lo dicen las rodillas.",
+ "s4m": "¿Vos tenés frío en los pies? Canela también. Pero ella tenía cuatro.",
+ "s4n": "Pipo esperaba en casa, con la nariz pegada a la puerta. Cada vez que pasaba una hoja, gritaba: ¡ahí viene!",
+ "s4o": "Cada ardilla tiene un árbol preferido. El de Canela era uno todo torcido, igual que ella cuando se despertaba.",
+ "s4p": "Si una bellota queda olvidada en la tierra, en la primavera se hace arbolito. Así que olvidarse, a veces, también sirve.",
+ "s4q": "Despacito, despacito. Así se hacen las cosas grandes. Una bellota, y después otra.",
+ "s4r": "El conejo le preguntó por qué corría tanto. Y Canela, con la boca llena, le contestó algo que nadie entendió.",
+ "s4s": "¿Sabés qué soñaba Canela? Soñaba con una montaña de nueces, y ella arriba de todo, bailando.",
+ "s4t": "Un pajarito le silbó desde una rama. Canela le silbó también. No sé qué se dijeron, pero los dos quedaron contentos.",
+ "s5a": "Cuando empieza a nevar, el bosque habla bajito. Escuchá.",
+ "s5b": "Los copos le caían en la nariz. Canela sacó la lengua, y se comió uno. Gusto a nada. Riquísimo."
 };
+const SOLO_LEIDA=new Set(Object.keys(GUION).slice(Object.keys(GUION).indexOf('hola')));
+/* nombres que la abuela sabe decir: audio/<clave>/<línea>.mp3 (se graban con tools/voces.py --nombre). Con cualquier otro dice "mi amor" */
+const NOMBRES={lila:'Lila'},CON_NOMBRE=['hola','cap4','gato1','halcon4','esconde3','esquiva3','salto2','s0a','fin1'];
+for(const n in NOMBRES)for(const i of CON_NOMBRE)GUION[n+'/'+i]=i==='salto2'?GUION[i].replace('bien!',`bien, ${NOMBRES[n]}!`):GUION[i].replace(/mi (amor|cielo)/,NOMBRES[n]);
+const claveNombre=()=>{const n=(CFG.nino||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return[n,n.split(/\s+/)[0]].find(k=>Object.hasOwn(NOMBRES,k))||''};
+const conNombre=id=>{const k=CON_NOMBRE.includes(id)&&claveNombre();return k?k+'/'+id:id};
 const N=(()=>{const raw={},buf={};let cur=null,q=[],shown='',isAuto=false;
  /* el subtítulo va entre los carteles de arriba, sin taparlos */
  const sitio=()=>{const e=$('sub').style;e.left=e.width='';if(document.body.dataset.cine||innerWidth<=760&&innerHeight>innerWidth)return;const n=$('nest').getBoundingClientRect();if(!n.width)return;const a=n.right+12,b=min($('autobar').classList.contains('hide')?$('vit').getBoundingClientRect().left:$('autobar').getBoundingClientRect().left,$('lives').getBoundingClientRect().left)-12,w=min(560,b-a);if(w<180)return;e.width=w+'px';e.left=clamp(innerWidth/2,a+w/2,b-w/2)+'px'};
  const show=(t,a=false)=>{const k=(a?'A:':'')+t;if(k===shown)return;shown=k;const e=$('sub');e.classList.toggle('auto',!!a&&!!t);e.textContent='';if(t)sitio();if(t){const i=document.createElement('span');i.textContent=t;e.append(i)}};
  const get=id=>raw[id]??=fetch(`audio/${id}.mp3`).then(x=>x.ok?x.arrayBuffer():Promise.reject()).catch(()=>null);
  const parts=id=>{const o=[];for(const f of GUION[id].match(/[^.!?…]+[.!?…]+["”]?\s*/g)||[GUION[id]]){if(o.length&&o[o.length-1].length+f.length<74)o[o.length-1]+=f;else o.push(f)}return o};
- const start=id=>{isAuto=false;const me=cur={id,t:0,d:GUION[id].length/11.3+.4,off:null,p:parts(id)};S.duck(true);
+ const start=id=>{id=conNombre(id);isAuto=false;const me=cur={id,t:0,d:GUION[id].length/11.3+.4,off:null,p:parts(id)};S.duck(true);
   get(id).then(a=>{if(!a){if(cur===me&&S.isOn())try{const e=new Audio(`audio/${id}.mp3`);e.volume=min(1,CFG.voz);e.onloadedmetadata=()=>{if(cur===me&&isFinite(e.duration))me.d=e.duration};e.play().then(()=>{if(cur!==me)return e.pause();me.el=e;me.off=()=>e.pause()}).catch(()=>{})}catch(e){}return}
    return(buf[id]??=S.decode(a)).then(b=>{if(cur===me&&me.t<1.5){me.off=S.talk(b,0);me.t=0;me.d=b.duration}})}).catch(()=>{delete buf[id]})};
  return{load:get,get cur(){return cur},busy:()=>!!cur||q.length>0,sub:show,
-  say(id){if(typeof HABLA!=='undefined')HABLA.stop();this.stop();start(id)},tell(id){if(cur)q.push({id,x:9});else if(typeof HABLA!=='undefined'&&HABLA.busy())q.push({id,x:9});else start(id)},
+  say(id){if(typeof HABLA!=='undefined')HABLA.stop();this.stop();start(id)},tell(id){if(cur)q.push({id,x:G.auto?20:9});else if(typeof HABLA!=='undefined'&&HABLA.busy())q.push({id,x:9});else start(id)},
   stop(){cur?.off?.();cur=null;q=[];if(!isAuto)show('');if(typeof HABLA==='undefined'||!HABLA.busy())S.duck(false)},hush(v){const e=cur?.el;if(e)v?e.pause():e.play().catch(()=>{})},
   tick(dt){for(const e of q)e.x-=dt;q=q.filter(e=>e.x>0);if(!cur){if(q.length&&(typeof HABLA==='undefined'||!HABLA.busy()))start(q.shift().id);return}
    cur.t+=dt;let k=clamp(cur.t/cur.d,0,.999)*GUION[cur.id].length,i=0;while(i<cur.p.length-1&&k>cur.p[i].length)k-=cur.p[i++].length;show(CFG.sub||G.mode==='cine'?cur.p[i].trim():'');
-   if(cur.t>cur.d+.35){cur=null;show('');if(!q.length&&(typeof HABLA==='undefined'||!HABLA.busy()))S.duck(false)}}}})();
+   if(cur.t>cur.d+.35){if(SOLO_LEIDA.has(cur.id)||cur.id.includes('/')){delete raw[cur.id];delete buf[cur.id]}cur=null;show('');if(!q.length&&(typeof HABLA==='undefined'||!HABLA.busy()))S.duck(false)}}}})();
 
-/* ---------- narradora personalizada (Historia leída, Web Speech API) ---------- */
+/* ---------- Historia leída: la abuela le habla a quien mira ----------
+   Con CFG.hvoz, en cambio, lee la voz del navegador, que puede decir el nombre. */
 const HABLA=(()=>{const ss='speechSynthesis'in window?window.speechSynthesis:null;
  let voice=null,cur=null,pend=null,lastAny=-99,now=0;const lastCat={},lastIdx={};
  const FRASES={
@@ -1507,29 +1608,53 @@ const HABLA=(()=>{const ss='speechSynthesis'in window?window.speechSynthesis:nul
   salto_nino:[['¡Qué gran salto, {N}!','¡Qué gran salto!'],['¡Muy bien, {N}, así se ayuda a Canela!','¡Muy bien, así se ayuda a Canela!'],['¡Genial, {N}! ¡Seguí jugando con Canela!','¡Genial! ¡Seguí jugando con Canela!']],
   fin:[['¡Lo logramos, {N}! Canela y Pipo están calentitos en casa. ¡Felicitaciones!','¡Lo logramos! Canela y Pipo están calentitos en casa. ¡Felicitaciones!']]
  };
+ /* las mismas ocasiones, con la voz grabada. Si la línea del cuento ya lo dice (agua, cerco, vuela), acá no está */
+ const DICE={cap1:['cap2'],cap2:['cap3'],cap3:['cap4'],cap4:['cap5'],bellota:['bellota1','bellota2','bellota3'],nuez:['nuez1','nuez2'],enterrada:['enterrada1'],baya:['baya1','baya2'],llenos:['llenos1','llenos2','llenos3'],guarda:['guarda1','guarda2','guarda3'],
+  gato:['gato1','gato2','gato3','gato4'],zorro:['zorro1','zorro2','zorro3'],halcon:['halcon1','halcon2','halcon3','halcon4'],esconde:['esconde1','esconde2','esconde3','esconde4'],olfato:['olfato1','olfato2'],tierra:['tierra1'],pista0:['pista1'],pista1:['pista2'],pista2:['pista3'],
+  pipo:['pipo1','pipo2','pipo3'],dorada_ver:['dorada1'],dorada_casa:['nieva1'],esquiva:['esquiva1','esquiva2','esquiva3'],salto_nino:['salto1','salto2','salto3'],fin:['fin1']};
+ const ESPERA={gato:70,zorro:70,halcon:70,esconde:70,olfato:60,tierra:60,bellota:30,nuez:30,baya:30,llenos:35,guarda:30,pipo:14,esquiva:14,salto_nino:14,dorada_casa:99}; // segundos hasta volver a decir algo parecido
+ const ANTES={bellota:'a2',llenos:'a3',baya:'g6'}; // en el capítulo 1 la primera vez la cuenta el cuento
+ /* cuentitos para los ratos callados, por momento del cuento; s0 sirve en cualquiera */
+ const RATOS={s0:'abcdef',s1:'abcd',s2:'abcde',s3:'ab',s3l:'cd',s4:'abcdefghijklmnopqrst',s5:'ab'};
+ let mudo=0,pausa=4,vez={},dichos=new Map(),nRato=0;
+ const graba=()=>!CFG.hvoz;
+ const tarde=k=>!/^(fin|cap)/.test(k)&&AUTO.falta<10; // ya no da el tiempo: lo que viene la cortaría
+ const dilo=k=>{const L=DICE[k],i=vez[k]=(vez[k]??-1)+1;lastCat[k]=lastAny=now;N.tell(L[i%L.length])};
+ const rato=()=>{const g=['s1','s2',G.st==='lleva'?'s3l':'s3','s4','s5'][G.ch],vuelve=G.gold||G.st==='lleva';
+  const de=h=>[...RATOS[h]].map(c=>h.slice(0,2)+c).filter(i=>(!dichos.has(i)||now-dichos.get(i)>300)&&(i!=='s2d'||G.n===1)&&(i!=='s0e'||!vuelve)&&(!G.gold||i[1]==='0'));
+  let L=nRato%4===3?de('s0'):de(g);if(!L.length)L=nRato%4===3?de(g):de('s0');if(!L.length)return null;
+  if(L.includes('s2d'))return's2d';const nu=L.filter(i=>!dichos.has(i));if(nu.length)L=nu;return L[floor(random()*L.length)]};
+ /* no arranca un cuentito si está por pasar algo importante o hay alguien persiguiendo */
+ const calma=()=>G.mode==='play'&&G.st!=='cerco'&&(mudo>9||AUTO.falta>30&&!hawks.some(h=>!h.off&&(h.st==='lock'||h.st==='dive'))&&!cats.some(c=>!c.off&&c.st==='chase'&&c.d<16));
  const pickVoice=()=>{if(!ss)return null;const all=ss.getVoices().filter(v=>/^es\b/i.test(v.lang));if(!all.length)return null;
   const fem=/elena|helena|sabina|paulina|dalia|laura|lucia|lucía|sofia|sofía|monica|mónica|paloma|camila|valentina|salome|salomé|maria|maría|carmen|conchita|penelope|google español/i;
   const masc=/tomas|tomás|alonso|jorge|pablo|diego|raul|raúl|carlos|miguel|gonzalo|enrique|mateo|andres|andrés|alvaro|álvaro|luis|pedro/i;
   const score=v=>{let s=0;if(/es-(AR|UY)/i.test(v.lang))s+=40;else if(/es-(419|MX|US|CL|CO|PE)/i.test(v.lang))s+=28;else s+=18;if(/natural|neural|online|google/i.test(v.name))s+=30;if(fem.test(v.name))s+=20;if(masc.test(v.name))s-=25;return s};
   return all.sort((a,b)=>score(b)-score(a))[0]};
- const refresh=()=>{voice=pickVoice();const el=$('hvozinfo');if(!el)return;el.textContent=!CFG.hvoz?'Suena solo la voz grabada de la abuela y el nombre aparece en los subtítulos y carteles del cuento.':!ss?'Este navegador no tiene voz sintética: mostraremos los mensajes personalizados en pantalla.':voice?`Voz del navegador: ${voice.name} (${voice.lang}), combinada con la abuela grabada.`:'La voz del navegador leerá el nombre junto con la abuela grabada.'};
+ const refresh=()=>{voice=pickVoice();const el=$('hvozinfo');if(!el)return;el.textContent=!CFG.hvoz?claveNombre()?`La abuela te cuenta todo el cuento con su voz, y sabe decir ${NOMBRES[claveNombre()]}.`:'La abuela te cuenta todo el cuento con su voz. '+((CFG.nino||'').trim()?'Este nombre todavía no lo tiene grabado: dice «mi amor», y el nombre aparece escrito.':'Si ponés un nombre, aparece escrito en los carteles.'):!ss?'Este navegador no tiene voz sintética: el nombre va a aparecer escrito en pantalla.':voice?`Voz del navegador: ${voice.name} (${voice.lang}), combinada con la abuela grabada.`:'La voz del navegador leerá el nombre junto con la abuela grabada.'};
  if(ss){refresh();ss.addEventListener?.('voiceschanged',refresh)}
  const limpia=s=>(s||'').trim().replace(/\s+/g,' ').slice(0,24);
  const fmt=(k,nom)=>{const L=FRASES[k];if(!L)return'';let i=floor(random()*L.length);if(L.length>1&&i===lastIdx[k])i=(i+1)%L.length;lastIdx[k]=i;const n=limpia(nom??CFG.nino),[a,b]=L[i];return n?a.replace(/\{N\}/g,n):b};
  const stop=()=>{if(cur){const usaVoz=cur.voz;cur=null;if(usaVoz&&ss)try{ss.cancel()}catch(e){}N.sub('',false);if(usaVoz&&!N.busy())S.duck(false)}pend=null};
  const speakNow=(txt,k,dur)=>{const d=dur??max(2.6,txt.length/11+1.3),usaVoz=!!(CFG.hvoz&&ss&&S.isOn()&&CFG.voz>.01);cur={t:0,d,txt,k,voz:usaVoz};lastAny=now;if(k)lastCat[k]=now;if(usaVoz)S.duck(true);if(CFG.sub||G.auto)N.sub(txt,true);
   if(usaVoz){try{ss.cancel();const u=new SpeechSynthesisUtterance(txt);if(voice)u.voice=voice;u.lang=voice?.lang||'es-AR';u.rate=.94;u.pitch=1.06;u.volume=clamp(CFG.voz,0,1);u.onend=()=>{if(cur&&cur.txt===txt){cur.d=min(cur.d,cur.t+.28)}};u.onerror=()=>{};ss.speak(u)}catch(e){}}};
- return{get ok(){return!!ss},get voice(){return voice},busy:()=>!!cur,limpia,refresh,stop,
-  test(nom){refresh();const n=limpia(nom),txt=n?`¡Hola ${n}! Qué lindo leer este cuento juntos.`:'¡Hola! Qué lindo leer este cuento juntos.';if(ss){try{ss.cancel();const u=new SpeechSynthesisUtterance(txt);if(voice)u.voice=voice;u.lang=voice?.lang||'es-AR';u.rate=.94;u.pitch=1.06;u.volume=max(.3,clamp(CFG.voz,0,1));ss.speak(u)}catch(e){}}return txt},
-  say(k,o={}){if(!G.auto&&!o.force)return false;if(!FRASES[k])return false;
+ return{graba,nuevo(){vez={};dichos.clear();nRato=0;mudo=0;for(const k in lastCat)delete lastCat[k];lastAny=-99},get ok(){return!!ss},get voice(){return voice},busy:()=>!!cur,limpia,refresh,stop,
+  test(nom){refresh();if(graba()){N.say('hola');return GUION[conNombre('hola')]}const n=limpia(nom),txt=n?`¡Hola ${n}! Qué lindo leer este cuento juntos.`:'¡Hola! Qué lindo leer este cuento juntos.';if(ss){try{ss.cancel();const u=new SpeechSynthesisUtterance(txt);if(voice)u.voice=voice;u.lang=voice?.lang||'es-AR';u.rate=.94;u.pitch=1.06;u.volume=max(.3,clamp(CFG.voz,0,1));ss.speak(u)}catch(e){}}return txt},
+  say(k,o={}){if(!G.auto&&!o.force)return false;
+   if(graba()){if(!DICE[k]||now-(lastCat[k]??-99)<(ESPERA[k]||0)||G.ch===0&&ANTES[k]&&!G.said.has(ANTES[k])||tarde(k))return false;
+    if(N.busy()){if(o.prio)pend={k,exp:now+9};return false}
+    if(!o.prio&&mudo<(lastCat[k]===undefined?.3:1.5))return false;
+    dilo(k);return true}
+   if(!FRASES[k])return false;
    if(N.busy()&&!o.force){if(o.prio)pend={k,exp:now+7};return false}
    if(cur&&!o.force)return false;
    if(!o.force&&!o.prio&&(now-lastAny<5.5||now-(lastCat[k]??-99)<12))return false;
    if(!o.force&&o.prio&&now-lastAny<1.4&&!pend){pend={k,exp:now+5};return false}
    speakNow(fmt(k),k);return true},
   hush(v){if(!ss)return;try{if(v)ss.pause?.();else ss.resume?.()}catch(e){}},
-  tick(dt){now+=dt;if(cur){cur.t+=dt;if(CFG.sub||G.auto)N.sub(cur.txt,true);if(cur.t>=cur.d){cur=null;if(!N.cur)N.sub('',false);if(!N.busy())S.duck(false)}}
-   if(!cur&&!N.busy()&&pend){if(now<=pend.exp){const k=pend.k;pend=null;speakNow(fmt(k),k)}else pend=null}}}})();
+  tick(dt){now+=dt;mudo=cur||N.busy()?0:mudo+dt;if(cur){cur.t+=dt;if(CFG.sub||G.auto)N.sub(cur.txt,true);if(cur.t>=cur.d){cur=null;if(!N.cur)N.sub('',false);if(!N.busy())S.duck(false)}}
+   if(!cur&&!N.busy()&&pend){if(now<=pend.exp){const k=pend.k;pend=null;graba()?tarde(k)||dilo(k):speakNow(fmt(k),k)}else pend=null}
+   if(!cur&&!pend&&!N.busy()&&mudo>pausa&&calma()){const id=rato();nRato++;pausa=R2(3.2,5.5);if(id){dichos.set(id,now);N.tell(id)}}}}})();
 
 /* ---------- estado ---------- */
 const P={airT:0,x:0,y:0,z:6.8,vx:0,vz:0,vy:0,yaw:PI,pitch:0,ground:true,coy:0,buf:0,stam:1,tired:false,rest:0,run:false,hide:'',cover:false,bob:0,spd:0,eye:0,step:0,tree:null,br:null,ta:0,cool:0,nudge:0,ease:0,aim:0,turnT:0,turnA:0,mt:[0,0,0],hi:false,cv:0,hiT:0};
@@ -1705,10 +1830,10 @@ const saveCh=c=>{try{c?localStorage.setItem('ardilla-cuento',c):localStorage.rem
 let chapA;const title=()=>{$('chap').children[0].textContent=`Capítulo ${G.ch+1}`;$('chap').children[1].textContent=CH[G.ch].n;chapA?.cancel();chapA=$('chap').animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none',offset:.14},{opacity:1,transform:'none',offset:.76},{opacity:0,transform:'scale(1.03)'}],{duration:3800,easing:'ease-out'})};
 /* después de una escena se vuelve a jugar; si se soltó el mouse hace falta un clic */
 const go=ttl=>{G.mode='play';showGame();if(ttl){title();setTimeout(()=>G.mode==='play'&&pop(CH[G.ch].m),3700);if(G.auto)HABLA.say(['inicio','cap1','cap2','cap3','cap4'][G.ch],{prio:true})}if(suelto())pause()};
-const startCh=(c,intro)=>{setCh(c);if(!G.auto)saveCh(c);cine(c===0&&intro?'libro':'cine',c===0?(intro?INTRO:[]):SCENES[c],()=>{setCh(c);if(c===0)once('a1');go(true)})};
+const startCh=(c,intro)=>{setCh(c);if(!G.auto)saveCh(c);cine(c===0&&intro?'libro':'cine',c===0?(intro?(G.auto&&HABLA.graba()?[HOLA,...INTRO]:INTRO):[]):SCENES[c],()=>{setCh(c);if(c===0)once('a1');go(true)})};
 const story={pick(k,up){if(up)once('h3');if(G.ch===0){once('a2')}if(k==='berry')once('g6');if(G.bag.length===CHEEKS&&G.ch===0)once('a3')},
  store(k){if(G.ch===0){G.n+=FOOD[k].v;once('a4')}else if(G.ch===3){G.got[k]=(G.got[k]||0)+1;}showObj();
-  if(!G.bag.length){if(G.auto)HABLA.say('guarda');if(G.ch===0&&G.n>=8)end();else if(G.ch===3&&total()>=NTOT/2&&!G.vuela)encierro();else if(G.ch===3&&total()>=NTOT)end();else pop(G.ch===3?`${total()} de ${NTOT}`:G.ch===0?`${G.n} de 8`:'Guardado')}},
+  if(!G.bag.length){if(G.ch===0&&G.n>=8)end();else if(G.ch===3&&total()>=NTOT/2&&!G.vuela)encierro();else if(G.ch===3&&total()>=NTOT)end();else{pop(G.ch===3?`${total()} de ${NTOT}`:G.ch===0?`${G.n} de 8`:'Guardado');if(G.auto)HABLA.say('guarda')}}},
  tick(dt,t){const c=G.ch;if(G.st==='cerco')return cerco(dt,t);if(c===4&&P.hiT>1.5&&!N.busy())once('e5');G.left-=dt;if(G.auto&&G.left<95)G.left=95;G.D+=clamp(lerp(CH[c].d[0],CH[c].d[1],prog())-G.D,-dt*.03,dt*.012);G.snow+=clamp((G.snowTo||0)-G.snow,-dt*.05,dt*.012);
   if(cats.some(q=>!q.off&&(q.sus>.35||q.st==='chase')&&q.d<26))once('a5');if(P.hide==='arbusto')once('a6');if(P.tired)once('g7');if(P.wet)once('c2');if(G.left<110&&c===3)once('g8');
   if(c===0&&G.n>=2&&!G.said.has('h1')&&!P.hide&&!N.busy()&&trees.some(q=>hypot(q.x-P.x,q.z-P.z)<q.r+5)&&once('h0'))pop(dice('Tocá Correr y avanzá contra el tronco','Corré contra un tronco para trepar',`Corré con ${bot('c')} contra un tronco para trepar`));
@@ -1748,6 +1873,7 @@ const INTRO=[
  {l:'i4',p:[[1.1,2.1,3.1],[.5,1.6,2.1]],t:at(0,.3,-1.7),f:58,d:3.4},
  {l:'i5',p:[[0,1.5,17.5],[1,1.4,17]],t:(u,e)=>[lerp(-5,6.5,u),.4,10.5],f:46,s:()=>{pipo.scarf.visible=pipo.cap.visible=true;act(pipo,-5,10.5,PI/2)},k:(t,u)=>{const x=lerp(-5.5,7,u);act(pipo,x,10.5,PI/2);const h=abs(sin(t*7));pipo.run(t,8,t*13,0,false);pipo.root.position.y+=h*.18}},
  {l:'i6',p:[[2,.75,11.6],[2.3,.8,13]],t:(u,e)=>[0,.55,lerp(7.4,8.2,e)],f:46,s:()=>act(sq,0,7.6,.25),k:(t,u)=>{const q=smooth(.62,1,u);sq.f.u.uCachete.value=lerp(.2,1.15,smooth(.28,.55,u));act(sq,-.6*q,7.6+q*6,.25*(1-q));if(q>0)sq.run(t,10,t*14,0,false);else sq.sit(t)}}];
+const HOLA={l:'hola',p:[[12,13,56],[8.4,10.4,43.5]],t:at(0,8,0),f:50};
 const NEST=[[1.7,1.75,2.7],[.9,1.35,1.9]];
 const SCENES=[[],
  [{l:'b1',p:NEST,t:at(.3,.45,-1.4),f:56,s:()=>{full();act(sq,1.5,-.1,-1.9,.03)},k:t=>sq.sit(t)}],
@@ -2100,7 +2226,7 @@ const cerco=(dt,t)=>{const r=dt/lento,h=hawks[0];G.ct+=r;let l=1,ya=false;
   else if(G.cp==='pica'){const d=hypot(h.p.x-P.x,h.p.y-P.y,h.p.z-P.z);ya=d<30;l=d<11?.1:d<30?.3:1;if(d<33&&!h.di){h.di=1;S.dive()}
     if(P.buf>0&&!ya){P.buf=0;pop('Todavía no…')}
     if(ya&&(P.buf>0||hold&&d<24))salta();else if(d<2.4||h.st!=='pica'){h.di=0;h.st='climb';h.sus=0;h.cool=99;bits(P.x,P.y+.4,P.z,14,1);S.rustle(1);kick(.4);buzz(60);N.say('v9');G.cp='espera';G.ct=0;G.int++}}
-  else{if(G.peli){G.peli.t+=r;const q=G.peli.t;l=q<2.1?.3:q<4?.55:q<5.4?.3:1;if(q>=5.4){G.peli=null;G.gracia=1.1;delete document.body.dataset.peli;N.tell('v7');P.pitch=-.12}}else G.gracia-=r;
+  else{if(G.peli){G.peli.t+=r;const q=G.peli.t;l=q<2.1?.3:q<4?.55:q<5.4?.3:1;if(q>=5.4){G.peli=null;G.gracia=1.1;delete document.body.dataset.peli;if(!G.auto)N.tell('v7');P.pitch=-.12}}else G.gracia-=r;
     if(P.ground&&!G.peli)for(const c of cats)if(c.gu){c.gu=null;c.sus=.3;c.sit=0;c.wp=null;c.lx=P.x;c.lz=P.z;c.st='search';c.t=4}
     P.yaw+=angDiff(atan2(P.x,P.z-10),P.yaw)*(1-exp(-dt*(G.peli||G.gracia>0?6:.8)));const d=hypot(P.x,P.z-10);if(!G.peli&&(d<12&&P.y-terr(P.x,P.z)<14||P.hide==='nido'))return llega()}
   lento+=(l-lento)*(1-exp(-r*12));$('ahora').classList.toggle('on',ya&&G.cp==='pica');$('bj').classList.toggle('ya',ya&&G.cp==='pica')};
@@ -2225,10 +2351,10 @@ const updWorld=(dt,t)=>{const c=cam.position,tx=92/2048*2;U.uGo.value.z+=dt;U.uC
 /* ---------- piloto automático (Historia leída) ---------- */
 const AUTO=(()=>{
  const inp={ix:0,iz:0,run:false};
- let path=null,pGoal=[0,0],pAge=9,tCh=0,lastCh=-1,hideT=0,stuckT=0,stuckP=[0,0],sideT=0,sideDir=1,nudgeY=0,nudgeP=0,lastHop=-99,hopClk=0,bad=new Map(),clueSaid=-1,cercoSaid=false,vuelaSaid=false,goldSaid=false,pipoWait=0,olfAuto=false,lastFood=null;
- const resetState=()=>{path=null;pAge=9;hideT=0;stuckT=0;stuckP=[P.x,P.z];sideT=0;nudgeY=0;nudgeP=0;bad.clear();clueSaid=-1;cercoSaid=false;vuelaSaid=false;goldSaid=false;pipoWait=0;olfAuto=false;lastFood=null;inp.ix=inp.iz=0;inp.run=false;hold=false};
+ let path=null,pGoal=[0,0],pAge=9,tCh=0,lastCh=-1,hideT=0,stuckT=0,stuckP=[0,0],sideT=0,sideDir=1,nudgeY=0,nudgeP=0,lastHop=-99,hopClk=0,bad=new Map(),clueSaid=-1,cercoSaid=false,vuelaSaid=false,goldSaid=false,pipoWait=0,olfAuto=false,lastFood=null,falta=99,esperaT=0;
+ const resetState=()=>{path=null;pAge=9;hideT=0;stuckT=0;stuckP=[P.x,P.z];sideT=0;nudgeY=0;nudgeP=0;bad.clear();falta=99;esperaT=0;clueSaid=-1;cercoSaid=false;vuelaSaid=false;goldSaid=false;pipoWait=0;olfAuto=false;lastFood=null;inp.ix=inp.iz=0;inp.run=false;hold=false};
  const setLabel=()=>{const n=HABLA.limpia(CFG.nino);$('autolbl').textContent=n?`Para ${n}`:'Historia leída'};
- const start=c=>{c=clamp(c|0,0,4);resetState();G.auto=true;document.body.classList.add('auto');setLabel();S.init();wake();unlock();reset();G.time=0;lastCh=c;tCh=0;startCh(c,c===0)};
+ const start=c=>{c=clamp(c|0,0,4);resetState();HABLA.nuevo();if(HABLA.graba())(async()=>{for(const i of SOLO_LEIDA)await N.load(conNombre(i))})();G.auto=true;document.body.classList.add('auto');setLabel();S.init();wake();unlock();reset();G.time=0;lastCh=c;tCh=0;startCh(c,c===0)};
  const stop=()=>{if(!G.auto)return;G.auto=false;document.body.classList.remove('auto');$('autobar').classList.add('hide');hold=false;HABLA.stop();resetState()};
  const aimTo=(tx,tz,dt,rate=4.8,pitchTo=null)=>{const wy=atan2(P.x-tx,P.z-tz)+nudgeY;P.yaw+=angDiff(wy,P.yaw)*(1-exp(-dt*rate));if(pitchTo!==null)P.pitch=lerp(P.pitch,clamp(pitchTo+nudgeP,-.9,.9),1-exp(-dt*3.5))};
  const nearestBush=(maxD=34)=>{let best=null,bd=maxD;for(const b of bushes){const d=hypot(b.x-P.x,b.z-P.z);if(d<bd){bd=d;best=b}}return best};
@@ -2258,7 +2384,7 @@ const AUTO=(()=>{
   if(inp.run&&P.tired){P.stam=max(P.stam,.38);P.tired=false}};
  const goalHome=()=>{if(hypot(P.x,P.z)<3.6)return{x:0,z:0,stop:1};if(hypot(P.x,P.z)>6.2||P.z<3.5){if(hypot(P.x,P.z-8.2)<3.4)return{x:0,z:2,door:1};return{x:0,z:8.2,door:1}}return{x:0,z:2,door:1}};
  const tick=(dt,t)=>{if(!G.auto)return;hopClk+=dt;nudgeY*=exp(-dt*1.9);nudgeP*=exp(-dt*1.9);
-  if(G.ch!==lastCh){lastCh=G.ch;tCh=0;clueSaid=-1;cercoSaid=false;vuelaSaid=false;goldSaid=false;olfAuto=false;path=null;pAge=9}
+  if(G.ch!==lastCh){lastCh=G.ch;tCh=0;falta=99;esperaT=0;clueSaid=-1;cercoSaid=false;vuelaSaid=false;goldSaid=false;olfAuto=false;path=null;pAge=9}
   tCh+=dt;
   /* caso 1: el encierro en el árbol y primer vuelo */
   if(G.st==='cerco'){const h=hawks[0];inp.ix=inp.iz=0;inp.run=false;
@@ -2286,7 +2412,7 @@ const AUTO=(()=>{
   let dest=null,fast=false,pitch=-.05;
   if(G.ch===0){const bagV=G.bag.reduce((a,k)=>a+FOOD[k].v,0);if(G.bag.length>=CHEEKS||G.n+bagV>=8)dest=goalHome();else{const f=pickFood();if(f){dest={x:f.spot.x,z:f.spot.z,food:f};pitch=-.18}else dest=goalHome()}}
   else if(G.ch===1){if(!OL.on&&(tCh>2.8||G.said.has('b6'))&&!olfAuto){olfAuto=true;olfatea(true);HABLA.say('olfato')}
-   const q=clues[G.n];if(q){dest={x:q.x,z:q.z};pitch=-.12;if(hypot(q.x-P.x,q.z-P.z)<7.5&&clueSaid!==G.n){clueSaid=G.n;HABLA.say('pista'+G.n,{prio:true})}}else{inp.ix=inp.iz=0;inp.run=false;aimTo(PX,PZ,dt,2,0);return}}
+   const q=clues[G.n];if(q){dest={x:q.x,z:q.z};pitch=-.12;if(hypot(q.x-P.x,q.z-P.z)<(HABLA.graba()?24:7.5)&&clueSaid!==G.n){clueSaid=G.n;HABLA.say('pista'+G.n,{prio:true})}}else{inp.ix=inp.iz=0;inp.run=false;aimTo(PX,PZ,dt,2,0);return}}
   else if(G.ch===2){if(G.st==='busca'){if(!OL.on&&tCh>1.8&&!olfAuto){olfAuto=true;olfatea(true);HABLA.say('olfato')}
     if(pondD(P.x,P.z)>PR+2.5)dest={x:orilla[0],z:orilla[1]};else{dest={x:PX,z:PZ};HABLA.say('agua')}}
    else{if(OL.on)olfatea(false);const dp=hypot(pipo.root.position.x-P.x,pipo.root.position.z-P.z);
@@ -2295,10 +2421,13 @@ const AUTO=(()=>{
   else if(G.ch===3){if(!G.vuela&&total()+G.bag.length>=NTOT/2)dest=goalHome();
    else if(G.bag.length>=CHEEKS||total()+G.bag.length>=NTOT)dest=goalHome();
    else{const wantBur=!G.said.has('d5')&&(G.got.nut||0)+bagN('nut')<NEED.nut,bur=wantBur?pickBuried():null;
-    if(bur){if(!OL.on){olfatea(true);HABLA.say('olfato')}dest={x:bur.spot.x,z:bur.spot.z,food:bur};pitch=-.22}
+    if(bur){if(!OL.on){olfatea(true);HABLA.say(HABLA.graba()?'tierra':'olfato',{prio:true})}dest={x:bur.spot.x,z:bur.spot.z,food:bur};pitch=-.22}
     else{if(OL.on&&G.said.has('d5'))olfatea(false);const f=pickFood();if(f){dest={x:f.spot.x,z:f.spot.z,food:f};pitch=-.18}else dest=goalHome()}}}
-  else{if(!G.gold){dest={x:gold.x,z:gold.z};fast=true;if(hypot(gold.x-P.x,gold.z-P.z)<11&&!goldSaid){goldSaid=true;HABLA.say('dorada_ver',{prio:true})}}
+  else{if(!G.gold){dest={x:gold.x,z:gold.z};fast=true;if(hypot(gold.x-P.x,gold.z-P.z)<(HABLA.graba()?26:11)&&!goldSaid){goldSaid=true;HABLA.say('dorada_ver',{prio:true})}}
    else{dest=goalHome();fast=true;if(!N.busy())HABLA.say('dorada_casa')}}
+  /* si lo que sigue corta la voz (una pista, Pipo, la dorada, el fin del capítulo), Canela espera a que la abuela termine la frase */
+  {const casa=dest&&(dest.door||dest.stop),v=G.bag.reduce((a,k)=>a+FOOD[k].v,0),hito=G.ch===0?casa&&G.n+v>=8:G.ch===3?casa&&(total()+G.bag.length>=NTOT||!G.vuela&&total()+G.bag.length>=NTOT/2):true,m=G.ch===2&&G.st==='busca'?[PX,PZ]:casa?[0,0]:dest?[dest.x,dest.z]:[P.x+99,P.z],d=hypot(m[0]-P.x,m[1]-P.z);
+   falta=hito?d:99;const r=casa?11:G.ch===2?8:5;if(hito&&HABLA.graba()&&N.busy()&&d<r&&(!casa||d>6)&&esperaT<12){esperaT+=dt;inp.ix=inp.iz=0;inp.run=false;aimTo(m[0],m[1],dt,3,-.05);return}if(!N.busy())esperaT=0}
   if(!dest||dest.stop){inp.ix=inp.iz=0;inp.run=false;if(G.bag.length)aimTo(0,2,dt,2,-.15);else aimTo(0,12,dt,1.5,0);return}
   /* si estamos dentro del árbol hueco y el destino está afuera, primero salimos por la puerta */
   if(!dest.door&&hypot(P.x,P.z)<5.6&&hypot(dest.x,dest.z)>6.5){dest={x:0,z:8.5};fast=false}
@@ -2306,7 +2435,7 @@ const AUTO=(()=>{
   /* anti-atasco */
   stuckT+=dt;if(stuckT>1.2){const mv=hypot(P.x-stuckP[0],P.z-stuckP[1]),d=hypot(dest.x-P.x,dest.z-P.z);stuckP=[P.x,P.z];stuckT=0;
    if(d>1.8&&mv<.65){P.buf=.14;sideT=.6;sideDir*=-1;path=null;pAge=9;if(dest.food)bad.set(dest.food,hopClk+10)}}};
- return{in:inp,start,stop,tick,setLabel,
+ return{in:inp,get falta(){return falta},start,stop,tick,setLabel,
   nudge(tipo,dx=0,dy=0){if(!G.auto||!CFG.hjuega||G.mode!=='play')return;
    if(tipo==='hop'){if(P.ground&&!P.tree&&G.st!=='cerco'){P.buf=.14;if(hopClk-lastHop>12){lastHop=hopClk;HABLA.say('salto_nino')}}}
    else if(tipo==='sniff'){if(G.ch>=1&&G.st!=='cerco')olfatea()}
@@ -2316,8 +2445,8 @@ const AUTO=(()=>{
 {let hSel=0;const hd=$('hdlg'),hi=$('hnino'),hc=$('hjuega'),hv=$('hvoz'),hCh=[...document.querySelectorAll('#hch button')];
  const syncH=()=>{hi.value=CFG.nino||'';hc.checked=CFG.hjuega!==false;hv.checked=!!CFG.hvoz;for(const b of hCh)b.setAttribute('aria-pressed',+b.dataset.ch===hSel)};
  $('hist').onclick=()=>{S.init();HABLA.refresh();syncH();hd.showModal();hi.focus({preventScroll:true})};
- $('hno').onclick=()=>hd.close();hd.onclick=e=>{if(e.target===hd)hd.close()};
- hi.oninput=()=>{CFG.nino=HABLA.limpia(hi.value);saveCfg()};
+ $('hno').onclick=()=>hd.close();hd.addEventListener('close',()=>{if(G.mode==='menu')N.stop()});hd.onclick=e=>{if(e.target===hd)hd.close()};
+ hi.oninput=()=>{CFG.nino=HABLA.limpia(hi.value);saveCfg();HABLA.refresh()};
  hc.onchange=()=>{CFG.hjuega=hc.checked;saveCfg()};
  hv.onchange=()=>{CFG.hvoz=hv.checked;saveCfg();HABLA.refresh()};
  for(const b of hCh)b.onclick=()=>{hSel=+b.dataset.ch;syncH()};
@@ -2327,11 +2456,11 @@ const AUTO=(()=>{
 /* ---------- bucle ---------- */
 let tock=false,last=0,acc=0,frames=0,warm=0,lentos=0;
 const tick=dt=>{const live=G.mode==='play';
-  const dr=dt/lento;if(live||G.mode==='cine')N.tick(dr);if(G.mode==='over'||G.mode==='caught')N.tick(dr);if(G.auto&&(live||G.mode==='cine'||G.mode==='win'))HABLA.tick(dr);
+  const dr=dt/lento;if(live||G.mode==='cine')N.tick(dr);if(G.mode==='over'||G.mode==='caught')N.tick(dr);if(G.auto&&(live||G.mode==='cine'))HABLA.tick(dr);
   if(live){G.time+=dt;story.tick(dt,U.uT.value);if(G.mode!=='play')return;G.calm-=dt;if(G.auto)AUTO.tick(dt,U.uT.value);turnTick(dt);const n=Math.ceil(dt/.0125);for(let i=0;i<n;i++)movePlayer(dt/n)}
   playerState();if(live)updPipo(dt,U.uT.value);const n=Math.ceil(dt/.025);for(let i=0;i<n;i++){for(const c of cats)if(!c.off)updCat(c,dt/n,G.mode==='play'&&!P.hi&&!P.pl&&!(P.tree&&P.y-c.y>2.6));for(const h of hawks)if(!h.off)updHawk(h,dt/n,G.mode==='play')}
   if(G.mode==='caught')updCaught(dt);updFood(dt);if(!away())updHud(dt)};
-const frame=now=>{requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;leeMando(clamp(raw,.001,.05));if(G.st!=='cerco'||G.mode!=='play')lento=1;const dt=clamp(raw,.001,.05)*lento,run=G.mode==='play'||G.mode==='caught'||away();if(G.mode==='over')N.tick(dt);if(G.mode==='win'&&G.auto)HABLA.tick(dt);if(G.mode!=='play'){S.aire(0);$('ahora').classList.remove('on')}if(run||G.mode==='over'||G.mode==='win')M.tick();
+const frame=now=>{requestAnimationFrame(frame);const raw=(now-last)/1000;last=now;leeMando(clamp(raw,.001,.05));if(G.st!=='cerco'||G.mode!=='play')lento=1;const dt=clamp(raw,.001,.05)*lento,run=G.mode==='play'||G.mode==='caught'||away();if(G.mode==='over')N.tick(dt);if(G.mode==='win'&&G.auto){N.tick(dt);HABLA.tick(dt)};if(G.mode!=='play'){S.aire(0);$('ahora').classList.remove('on')}if(run||G.mode==='over'||G.mode==='win')M.tick();
   if(run){U.uT.value+=dt;tick(dt);updCam(dt,U.uT.value);updOlf(dt,U.uT.value);post.olf(OL.a);if(G.mode==='play')pisadas.yo();updWorld(dt,U.uT.value);updFx(dt);if(G.mode!=='menu')S.amb(U.uT.value)}
   ren.shadowMap.autoUpdate=level<2||(tock=!tock);
   post.render();
@@ -2342,7 +2471,7 @@ reset();applyLevel();updCam(.016,0);cinta.g.visible=true;updWorld(.016,0);
 /* compilar todo antes de jugar evita el tirón del primer cuadro */
 ren.setRenderTarget(post.target());ren.compile(scene,cam);ren.setRenderTarget(null);await breathe();
 /* voces: las primeras antes de abrir el menú, el resto de fondo */
-bar(.8,'Aclarando la voz de la narradora…');{let k=0;const first=['i1','i2','i3','i4','i5','i6'],rest=Object.keys(GUION).filter(i=>!first.includes(i));await Promise.race([Promise.all(first.map(i=>N.load(i).then(()=>bar(.8+.19*++k/6)))),new Promise(r=>setTimeout(r,8000))]);
+bar(.8,'Aclarando la voz de la narradora…');{let k=0;const first=['i1','i2','i3','i4','i5','i6'],rest=Object.keys(GUION).filter(i=>!first.includes(i)&&!SOLO_LEIDA.has(i)&&!i.includes('/'));await Promise.race([Promise.all(first.map(i=>N.load(i).then(()=>bar(.8+.19*++k/6)))),new Promise(r=>setTimeout(r,8000))]);
  (async()=>{for(const i of rest)await N.load(i)})()}
 bar(1,'¡Listo!');$('play').disabled=false;$('hist').disabled=false;menuBtn();$('load').classList.add('off');setTimeout(()=>$('load').classList.add('hide'),700);
 last=performance.now();requestAnimationFrame(frame);

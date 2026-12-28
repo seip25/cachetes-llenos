@@ -24,6 +24,12 @@ En el tronco, avanzar sube, retroceder baja y Saltar te suelta. Las ramas se cam
 
 El juego detecta si estás en un celular. En **Ajustes** podés cambiar los controles, la sensibilidad, los gráficos, la voz, la música y los subtítulos.
 
+### Historia leída
+
+Para mirar y escuchar: Canela recorre el cuento sola y la abuela lo narra de principio a fin. Además de las líneas del cuento, comenta lo que va pasando y, cuando hay unos segundos callados, cuenta algo más. No repite un cuentito hasta que pasan cinco minutos, y si está por empezar una escena, Canela espera a que termine la frase.
+
+La abuela sabe decir los nombres de `NOMBRES`, en `index.html`. Con cualquier otro dice "mi amor" y el nombre aparece escrito. Para sumar uno: `python tools/voces.py CARPETA_DE_TRABAJO --nombre Sofía` (con placa de video), y agregarlo a `NOMBRES` y a `VOCES`, en `sw.js`. En el diálogo se puede elegir que los comentarios los lea la voz del navegador, que dice cualquier nombre pero suena a robot.
+
 ### Con un control
 
 Conectalo por cable o Bluetooth y apretá un botón: el juego cambia solo, y las ayudas muestran los botones de tu control. Si tocás el teclado, el mouse o la pantalla, vuelve a lo de antes.
@@ -66,7 +72,7 @@ y abrí `http://localhost:8000`.
 - `tools/PLAN_GRAFICO.md`: qué se mejoró en lo visual, los clips de las patitas, cómo rehacer los modelos y qué medir para que siga fluido.
 - `manifest.json`, `sw.js`, `iconos/`: la app instalable. Al publicar cambios, subí el número de `VERSION` en `sw.js`.
 - `audio/`: la voz de la narradora, una pista por línea.
-- `tools/voces.py`: graba las voces. Usa `guion.json` (los textos), `tonos.json` (cómo se actúa cada línea) y `abuela.pt` (la voz elegida). Hace varias tomas por línea y se queda con la mejor. Si cambiás un texto, cambialo también en `index.html`.
+- `tools/voces.py`: graba las voces. Usa `guion.json` (los textos), `tonos.json` (cómo se actúa cada línea) y `abuela.pt` (la voz elegida). Hace varias tomas por línea y se queda con la mejor. Si cambiás un texto, cambialo también en `index.html`. Las líneas desde `hola` son de la Historia leída: `DICE` y `RATOS`, en `index.html`, dicen cuándo suena cada una. Una línea nueva también va en `VOCES`, en `sw.js`.
 
 ## Créditos
 
