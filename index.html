@@ -1460,9 +1460,9 @@ const GUION={
  /* solo en la Historia leída: le habla a quien mira */
  "hola": "Hola, mi amor. Vení, acomodate bien cerquita, que te voy a contar un cuento. Es el cuento de una ardilla muy chiquita, y muy valiente.",
  "cap2": "Ahora hay que abrir bien los ojos. Si ves algo de Pipo entre las hojas, avisame.",
- "cap3": "Vamos para el estanque, que seguro anda por ahí. ¿Vos sabés nadar? Canela, más o menos.",
+ "cap3": "Ahora, para el estanque, que seguro anda por ahí. ¿Vos sabés nadar? Canela, más o menos.",
  "cap4": "Ya cae la tarde, mi cielo. Acompañame a llenar la despensa, que el invierno es largo.",
- "cap5": "Abrigate, que ya empieza la nieve. Vamos a buscar la bellota dorada, vos y yo.",
+ "cap5": "Abrigate, que ya empieza la nieve. Hay que buscar la bellota dorada, y te necesito.",
  "bellota1": "Mirá, otra bellota. Directo al cachete.",
  "bellota2": "¿La viste? Bien redondita. Esa era de las buenas.",
  "bellota3": "Una más. Canela las elegía como quien elige caramelos.",
@@ -1472,16 +1472,16 @@ const GUION={
  "baya1": "Bayas rojas, mi amor. Dulces, dulces, y te dejan los bigotes pegoteados.",
  "baya2": "Una baya. Canela comía una, y guardaba otra. Bueno, comía dos.",
  "llenos1": "¡Cachetes llenos! Así no se puede ni hablar. A casa.",
- "llenos2": "Ya no le entra ni una más. Mirá la cara que tiene. Vamos para casa.",
- "llenos3": "Otra vez los cachetes como dos globos. Volvamos al árbol.",
+ "llenos2": "Ya no le entra ni una más. Mirá la cara que tiene. A casa, entonces.",
+ "llenos3": "Otra vez los cachetes como dos globos. Hay que volver al árbol.",
  "guarda1": "Una por una, todo bien guardado. A Canela le gustaba el orden.",
  "guarda2": "¿Ves? La despensa se va llenando. Falta menos.",
  "guarda3": "Canela guardó todo, lo contó con los deditos, y salió otra vez.",
- "gato1": "Cuidado, mi amor, que hay un gato cerca. Vamos por otro lado.",
+ "gato1": "Cuidado, mi amor, que hay un gato cerca. Mejor por otro lado.",
  "gato2": "Uy, mirá quién anda ahí. Bigotes largos, y ganas de jugar. Mejor corramos.",
  "gato3": "Un gato, un gato. Pasemos despacito, como si no estuviéramos.",
  "gato4": "Otra vez ese gato. Qué cargoso, por favor. ¡Corré, Canela!",
- "zorro1": "Ahí anda el zorro. ¿Le ves la cola naranja? Vamos, vamos, que no nos alcance.",
+ "zorro1": "Ahí anda el zorro. ¿Le ves la cola naranja? Más rápido, más rápido, que no nos alcance.",
  "zorro2": "Ojo con el zorro, que camina sin hacer ruido. Dame la mano, por las dudas.",
  "zorro3": "El zorro otra vez. Muy elegante, sí. Pero mejor de lejos.",
  "halcon1": "¿Viste esa sombra en el pasto? Es el halcón. ¡A esconderse!",
@@ -1492,15 +1492,15 @@ const GUION={
  "esconde2": "Qué buen escondite. Se siente el olorcito a hojas, ¿no?",
  "esconde3": "Aguantá la risa, mi amor, que si nos reímos nos encuentran.",
  "esconde4": "Esperemos un poquito acá. Contá conmigo. Uno. Dos. Tres.",
- "olfato1": "¿Ves esa cinta que flota en el aire? Es el olor de Pipo. Vamos a seguirla.",
+ "olfato1": "¿Ves esa cinta que flota en el aire? Es el olor de Pipo. Hay que seguirla.",
  "olfato2": "Seguí la cinta con el dedo, mi amor. ¿A dónde nos lleva?",
  "tierra1": "Canela olfatea la tierra. Ahí abajo hay algo rico, vas a ver.",
  "pista1": "Mirá adelante. ¿No es algo rojo, eso que se ve al lado del banco?",
- "pista2": "¿Y eso que está ahí tirado? Vamos a ver.",
+ "pista2": "¿Y eso que está ahí tirado? A ver, a ver.",
  "pista3": "Esperá, esperá. ¿Qué es eso que se ve ahí?",
  "pipo1": "Mirá para atrás. Ahí viene Pipo, a los saltitos.",
  "pipo2": "Esperemos a Pipo, que tiene las patitas cortas.",
- "pipo3": "Pipo se distrae con todo. Una hoja, una piedra, otra hoja. ¡Dale, Pipo!",
+ "pipo3": "Pipo se distrae con todo. Una hoja, una piedra, otra hoja. ¡Por acá, Pipo!",
  "dorada1": "¿Ves cómo brilla? Ahí está. La bellota dorada.",
  "nieva1": "A casa, a casa, antes de que la nieve tape la puerta.",
  "esquiva1": "¡Uy! Por un pelito. ¡Qué salto!",
@@ -1510,7 +1510,7 @@ const GUION={
  "salto2": "¡Muy bien! Así se ayuda a Canela.",
  "salto3": "Con tu ayuda, Canela salta más alto.",
  "fin1": "Y colorín colorado, este cuento se ha terminado. Gracias por acompañarme, mi amor. ¿Mañana me pedís otro?",
- "s0a": "¿Cómo vas, mi amor? ¿Seguimos? Dale, seguimos.",
+ "s0a": "¿Te está gustando el cuento, mi amor? Esperá, que ahora viene lo mejor.",
  "s0b": "Yo, cuando era chica, también corría así. Bueno, casi así.",
  "s0c": "Mirá qué lindo está el parque. ¿Sentís el olor a hojas secas?",
  "s0d": "Canela tenía un secreto para no tener miedo. Se cantaba una canción bajito, y el miedo se aburría, y se iba.",
@@ -1554,10 +1554,13 @@ const GUION={
 };
 const SOLO_LEIDA=new Set(Object.keys(GUION).slice(Object.keys(GUION).indexOf('hola')));
 /* nombres que la abuela sabe decir: audio/<clave>/<línea>.mp3 (se graban con tools/voces.py --nombre). Con cualquier otro dice "mi amor" */
-const NOMBRES={lila:'Lila'},CON_NOMBRE=['hola','cap4','gato1','halcon4','esconde3','esquiva3','salto2','s0a','fin1'];
-for(const n in NOMBRES)for(const i of CON_NOMBRE)GUION[n+'/'+i]=i==='salto2'?GUION[i].replace('bien!',`bien, ${NOMBRES[n]}!`):GUION[i].replace(/mi (amor|cielo)/,NOMBRES[n]);
-const claveNombre=()=>{const n=(CFG.nino||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return[n,n.split(/\s+/)[0]].find(k=>Object.hasOwn(NOMBRES,k))||''};
-const conNombre=id=>{const k=CON_NOMBRE.includes(id)&&claveNombre();return k?k+'/'+id:id};
+const sinTilde=n=>n.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const NOMBRES=Object.fromEntries('Lila Fausti Faustino'.split(' ').map(n=>[sinTilde(n),n])),CON_NOMBRE=['hola','cap4','gato1','halcon4','esconde3','esquiva3','salto2','s0a','fin1'];
+const APODO={faustino:'fausti'},PROPIAS={"faustino": {"hola": "Hola, Faustino. ¿O te digo Fausti? Vení, acomodate bien cerquita, que te voy a contar un cuento. Es el cuento de una ardilla muy chiquita, y muy valiente.", "halcon4": "Agachate, Faustino, que pasa el halcón.", "s0a": "¿Te está gustando el cuento, Faustino? Esperá, que ahora viene lo mejor."}}; // a Faustino le dice Fausti, salvo en estas
+for(const n in NOMBRES)for(const i of CON_NOMBRE)if(!APODO[n])GUION[n+'/'+i]=i==='salto2'?GUION[i].replace('bien!',`bien, ${NOMBRES[n]}!`):GUION[i].replace(/mi (amor|cielo)/,NOMBRES[n]);
+for(const n in PROPIAS)for(const i in PROPIAS[n])GUION[n+'/'+i]=PROPIAS[n][i];
+const claveNombre=()=>{const n=sinTilde(CFG.nino||'');return[n,n.split(/\s+/)[0]].find(k=>Object.hasOwn(NOMBRES,k))||''};
+const conNombre=id=>{const k=CON_NOMBRE.includes(id)&&claveNombre();return k?(GUION[k+'/'+id]?k:APODO[k])+'/'+id:id};
 const N=(()=>{const raw={},buf={};let cur=null,q=[],shown='',isAuto=false;
  /* el subtítulo va entre los carteles de arriba, sin taparlos */
  const sitio=()=>{const e=$('sub').style;e.left=e.width='';if(document.body.dataset.cine||innerWidth<=760&&innerHeight>innerWidth)return;const n=$('nest').getBoundingClientRect();if(!n.width)return;const a=n.right+12,b=min($('autobar').classList.contains('hide')?$('vit').getBoundingClientRect().left:$('autobar').getBoundingClientRect().left,$('lives').getBoundingClientRect().left)-12,w=min(560,b-a);if(w<180)return;e.width=w+'px';e.left=clamp(innerWidth/2,a+w/2,b-w/2)+'px'};

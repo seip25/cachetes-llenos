@@ -1,0 +1,15 @@
+{
+ "_": "Los que la abuela sabe decir. Un apodo en 'usa' presta las líneas que no están en 'propias'. index.html tiene la misma lista en NOMBRES.",
+ "nombres": [
+  "Lila",
+  "Fausti",
+  "Faustino"
+ ],
+ "propias": {
+  "faustino": {
+   "hola": "Hola, Faustino. ¿O te digo Fausti? Vení, acomodate bien cerquita, que te voy a contar un cuento. Es el cuento de una ardilla muy chiquita, y muy valiente.",
+   "halcon4": "Agachate, Faustino, que pasa el halcón.",
+   "s0a": "¿Te está gustando el cuento, Faustino? Esperá, que ahora viene lo mejor."
+  }
+ }
+}

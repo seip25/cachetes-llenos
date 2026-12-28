@@ -28,7 +28,7 @@ El juego detecta si estás en un celular. En **Ajustes** podés cambiar los cont
 
 Para mirar y escuchar: Canela recorre el cuento sola y la abuela lo narra de principio a fin. Además de las líneas del cuento, comenta lo que va pasando y, cuando hay unos segundos callados, cuenta algo más. No repite un cuentito hasta que pasan cinco minutos, y si está por empezar una escena, Canela espera a que termine la frase.
 
-La abuela sabe decir los nombres de `NOMBRES`, en `index.html`. Con cualquier otro dice "mi amor" y el nombre aparece escrito. Para sumar uno: `python tools/voces.py CARPETA_DE_TRABAJO --nombre Sofía` (con placa de video), y agregarlo a `NOMBRES` y a `VOCES`, en `sw.js`. En el diálogo se puede elegir que los comentarios los lea la voz del navegador, que dice cualquier nombre pero suena a robot.
+La abuela sabe decir los nombres de `NOMBRES`, en `index.html`. Con cualquier otro dice "mi amor" y el nombre aparece escrito. Para sumar uno: `python tools/voces.py CARPETA_DE_TRABAJO --nombre Sofía,Mateo` (con placa de video), y agregarlo a `NOMBRES` y a `tools/nombres.json`. En el diálogo se puede elegir que los comentarios los lea la voz del navegador, que dice cualquier nombre pero suena a robot.
 
 ### Con un control
 
